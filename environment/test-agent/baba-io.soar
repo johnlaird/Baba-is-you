@@ -1,0 +1,79 @@
+############################################################################
+# baba-io: a bare interface test agent for the rule-pushing puzzle engine.
+#
+# Exercises the ^io contract in environment/INTERFACE.md, not the puzzle. Each
+# turn it sends one of up/down/left/right/wait, chosen at random from five
+# mutually indifferent candidates, retracts the command once the harness has
+# written ^status, and halts on ^gameover true. It will rarely win; reaching
+# the move cap with every command marked complete is the test.
+#
+# Bare by decision (soar-env-factory D-10): no default rules, no soar-library,
+# no substates. `waitsnc on` keeps a gap in proposals from needing default
+# rules to resolve.
+############################################################################
+
+waitsnc on
+
+gp {elaborate*legal-action
+   (state <s> ^superstate nil
+              ^io.input-link.game.name baba)
+-->
+   (<s> ^legal-action [up down left right wait])
+}
+
+sp {propose*act
+   (state <s> ^superstate nil
+              ^legal-action <action>
+              ^io <io>)
+   (<io> ^input-link.gameover false
+         ^output-link <ol>)
+  -(<ol> ^command)
+-->
+   (<s> ^operator <o> + =)
+   (<o> ^name act
+        ^action <action>)
+}
+
+sp {apply*act
+   (state <s> ^operator <o>
+              ^io.output-link <ol>)
+   (<o> ^name act
+        ^action <action>)
+-->
+   (<ol> ^command <c>)
+   (<c> ^action <action>)
+}
+
+sp {propose*retract-command
+   (state <s> ^superstate nil
+              ^io.output-link <ol>)
+   (<ol> ^command <c>)
+   (<c> ^status)
+-->
+   (<s> ^operator <o> + =)
+   (<o> ^name retract-command
+        ^command <c>)
+}
+
+sp {apply*retract-command
+   (state <s> ^operator <o>
+              ^io.output-link <ol>)
+   (<o> ^name retract-command
+        ^command <c>)
+-->
+   (<ol> ^command <c> -)
+}
+
+sp {propose*halt
+   (state <s> ^superstate nil
+              ^io.input-link.gameover true)
+-->
+   (<s> ^operator <o> + >)
+   (<o> ^name halt)
+}
+
+sp {apply*halt
+   (state <s> ^operator.name halt)
+-->
+   (halt)
+}

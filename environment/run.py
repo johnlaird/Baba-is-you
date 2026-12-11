@@ -1,0 +1,85 @@
+"""Run a Soar agent against one level of the puzzle engine.
+
+    python scripts/soar_env.py python environment/run.py --level 01-first-steps \
+        --agent environment/test-agent/baba-io.soar --max-moves 200
+
+`scripts/soar_env.py` puts the project root, soar-env-factory, pysoarlib and
+SOAR_HOME on the path. The harness never halts Soar: the agent halts itself on
+`^gameover true`, and the run is bounded by --max-decisions (C-05, C-06).
+"""
+
+from __future__ import annotations
+
+import argparse
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from pysoarlib.Config import Config  # noqa: E402
+from pysoarlib.SoarClient import SoarClient  # noqa: E402
+
+from environment.adapter import LEVELS, BabaAdapter  # noqa: E402
+from environment.connector import BabaConnector  # noqa: E402
+
+
+def run(level: str, agent: Path, max_moves: int | None, max_decisions: int,
+        srand: int, port: int = 0, show_state: bool = False, verbose: bool = False) -> dict:
+    adapter = BabaAdapter(variant=level)
+    adapter.reset(seed=None)
+    client = SoarClient(config=Config(
+        agent_name="agent",
+        agent_source=agent,
+        source_output="none",
+        spawn_debugger=False,
+        write_to_stdout=verbose,
+        kernel_port=port,
+    ))
+    connector = BabaConnector(client, adapter, max_moves=max_moves,
+                              max_decisions=max_decisions, verbose=verbose,
+                              show_state=show_state)
+    client.add_connector("env", connector)
+    client.connect()
+    try:
+        client.execute_command(f"srand {srand}", False)
+        # Slack beyond the cap lets the agent see ^gameover and halt itself.
+        client.agent.RunSelf(max_decisions + 50)
+        # Read the counters before kill(), which re-initializes the connector.
+        result = adapter.outcome()
+        result.update(
+            moves=connector.moves,
+            decisions=connector.decisions,
+            stop_reason=connector.stop_reason,
+            statuses={s: connector.statuses.count(s) for s in set(connector.statuses)},
+            errors=connector.errors,
+            objects_created=connector.objects.created,
+            objects_removed=connector.objects.removed,
+            srand=srand,
+        )
+    finally:
+        client.kill()
+    return result
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--level", default=LEVELS[0], choices=LEVELS)
+    ap.add_argument("--agent", type=Path, default=ROOT / "environment/test-agent/baba-io.soar")
+    ap.add_argument("--max-moves", type=int, default=200)
+    ap.add_argument("--max-decisions", type=int, default=2000)
+    ap.add_argument("--srand", type=int, default=7)
+    ap.add_argument("--port", type=int, default=0, help="12121 for live MCP debugging")
+    ap.add_argument("--show-state", action="store_true")
+    ap.add_argument("--verbose", action="store_true")
+    args = ap.parse_args(argv)
+    result = run(args.level, args.agent, args.max_moves, args.max_decisions,
+                 args.srand, args.port, args.show_state, args.verbose)
+    for k, v in result.items():
+        print(f"{k}: {v}")
+    return 0 if not result["errors"] else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

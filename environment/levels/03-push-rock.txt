@@ -1,0 +1,10 @@
+# name: push-rock
+# teaches: PUSH. Shove a rock along a corridor.
+# par: 6
+# solution: rrrrrr
+BOT  IS   YOU  .    .    .    .    .    .
+wall wall wall wall wall wall wall wall wall
+.    bot  .    rock .    .    .    flag .
+wall wall wall wall wall wall wall wall wall
+WALL IS   STOP .    ROCK IS   PUSH .    .
+FLAG IS   WIN  .    .    .    .    .    .

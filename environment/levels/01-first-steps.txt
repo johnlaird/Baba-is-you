@@ -1,0 +1,9 @@
+# name: first-steps
+# teaches: YOU and WIN. Walk to the flag.
+# par: 4
+# solution: rrrr
+BOT  IS   YOU  .    .    .    .
+.    .    .    .    .    .    .
+.    bot  .    .    .    flag .
+.    .    .    .    .    .    .
+FLAG IS   WIN  .    .    .    .

@@ -1,0 +1,11 @@
+# name: walls
+# teaches: STOP. Walk around a wall.
+# par: 12
+# solution: dddrrrruuurr
+BOT  IS   YOU  .    wall .    WALL IS   STOP
+.    .    .    .    wall .    .    .    .
+.    bot  .    .    wall .    .    flag .
+.    .    .    .    wall .    .    .    .
+.    .    .    .    wall .    .    .    .
+.    .    .    .    .    .    .    .    .
+FLAG IS   WIN  .    .    .    .    .    .

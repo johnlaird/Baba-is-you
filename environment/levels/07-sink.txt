@@ -1,0 +1,11 @@
+# name: sink
+# teaches: SINK. Fill the river with a rock, then cross.
+# par: 5
+# solution: rrrrr
+BOT   IS   YOU  .     water .    .    .
+.     .    .    .     water .    .    .
+.     bot  .    rock  water .    flag .
+.     .    .    .     water .    .    .
+.     .    .    .     water .    .    .
+ROCK  IS   PUSH .     water .    .    .
+WATER IS   SINK .     water FLAG IS   WIN

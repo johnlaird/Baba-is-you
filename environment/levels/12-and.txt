@@ -1,0 +1,11 @@
+# name: and
+# teaches: AND. The flag is walled off, so be the winner yourself.
+# par: 9
+# solution: rruuddruu
+BOT  IS   YOU  .    .    .    .    .    .
+.    .    .    .    .    .    .    .    .
+.    .    .    AND  WIN  .    wall wall wall
+.    bot  .    .    .    .    wall flag wall
+.    .    .    .    .    .    wall wall wall
+.    .    .    .    .    .    .    .    .
+WALL IS   STOP .    .    .    .    .    .

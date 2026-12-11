@@ -1,0 +1,10 @@
+# name: make-win
+# teaches: Forming a rule. Nothing is WIN until you finish the sentence.
+# par: 12
+# solution: ulurrddrrrrr
+BOT  IS   YOU  .    .    .    .    .
+.    .    .    .    .    .    .    .
+.    FLAG IS   .    .    WIN  .    .
+.    .    .    .    .    .    .    .
+.    bot  .    .    .    .    .    flag
+.    .    .    .    .    .    .    .

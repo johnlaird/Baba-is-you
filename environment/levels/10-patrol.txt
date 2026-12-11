@@ -1,0 +1,13 @@
+# name: patrol
+# teaches: MOVE. A patrolling skull crosses your path; wait for a gap.
+# par: 6
+# solution: rwrrrr
+BOT   IS   YOU    .       .     .     .
+.     .    .      skull:d .     .     .
+.     .    .      .       .     .     .
+.     bot  .      .       .     .     flag
+.     .    .      .       .     .     .
+.     .    .      .       .     .     .
+SKULL IS   MOVE   .       .     .     .
+SKULL IS   DEFEAT .       .     .     .
+FLAG  IS   WIN    .       .     .     .

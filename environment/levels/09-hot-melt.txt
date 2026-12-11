@@ -1,0 +1,13 @@
+# name: hot-melt
+# teaches: HOT and MELT. Lava melts you only while you are MELT.
+# par: 8
+# solution: uldrrrrr
+.    BOT  IS   YOU  lava .    .
+.    IS   .    .    lava .    .
+.    MELT .    .    lava .    .
+.    .    bot  .    lava .    flag
+.    .    .    .    lava .    .
+LAVA IS   HOT  .    lava .    .
+.    .    .    .    lava FLAG .
+.    .    .    .    lava IS   .
+.    .    .    .    lava WIN  .

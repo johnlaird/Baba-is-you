@@ -1,0 +1,12 @@
+# name: defeat
+# teaches: DEFEAT. Skulls ring the flag; disarm them first.
+# par: 10
+# solution: ddduuurrrr
+BOT   IS   YOU    .     .     .     .     .
+.     .    .      .     .     .     .     .
+.     .    .      .     skull skull skull .
+.     bot  .      .     skull flag  skull .
+.     .    .      .     skull skull skull .
+.     .    .      .     .     .     .     .
+SKULL IS   DEFEAT .     .     FLAG  IS    WIN
+.     .    .      .     .     .     .     .

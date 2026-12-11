@@ -1,0 +1,11 @@
+# name: break-stop
+# teaches: Breaking a rule. Walls stop you only while WALL IS STOP stands.
+# par: 8
+# solution: dduurrrr
+BOT  IS   YOU  .    .    .    .    .    .
+.    .    .    .    .    .    .    .    .
+.    .    .    .    wall wall wall .    .
+.    bot  .    .    wall flag wall .    .
+.    .    .    .    wall wall wall .    .
+WALL IS   STOP .    .    .    FLAG IS   WIN
+.    .    .    .    .    .    .    .    .

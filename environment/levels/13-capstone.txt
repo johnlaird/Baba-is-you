@@ -1,0 +1,12 @@
+# name: capstone
+# teaches: Combining. Water swallows anything pushed into it, words included; plan what to sacrifice.
+# par: 13
+# solution: ddrdrrrrruuur
+BOT   IS   YOU  .    .    .    water .    .
+.     .    .    .    .    .    water .    .
+.     bot  .    rock .    .    water .    flag
+.     .    .    .    .    .    water .    .
+ROCK  IS   .    .    .    .    water .    .
+.     .    .    PUSH .    .    water .    .
+WATER IS   SINK .    .    .    water .    .
+FLAG  IS   WIN  .    .    .    water .    .
