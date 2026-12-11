@@ -10,7 +10,8 @@ Conventions specific to this agent's domain, environment, or representation that
 
 | ID | Area | Convention | Rationale |
 |---|---|---|---|
-| _none_ | ? | ? | ? |
+| BB-1 | World model | The internal world never creates or deletes objects: a destroyed object gets `gone true`, and a transform changes `kind` in place. `input.soar` matches environment `^id`s to world objects (spec C-10, A-7) | WorldSpec universal conditions expand over the initial objects (spec G-3) |
+| BB-2 | Rules | Game rules and properties are derived in every world from word positions, never copied from `^io` (spec C-4, C-5) | Look-ahead must see rules change when words move; `^io ^rule` is only a check (T-6) |
 
 ---
 

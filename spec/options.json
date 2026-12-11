@@ -1,0 +1,29 @@
+{
+  "task": "baba",
+  "status": "draft for review, 2026-12-11; flags to be confirmed by probe P6 after stage 3 builds the agent",
+  "answers": {
+    "S1": {"answer": "no", "basis": "S15: 'The goal is to win the level.' No costs; par is reported, not required (spec D-3, A-10)", "kind": "assumption"},
+    "S2": {"answer": "any solution acceptable", "basis": "S15; levels have several solutions (e.g. 13-capstone)", "kind": "stated"},
+    "S3": {"answer": "several real alternatives at almost every step (4 moves + wait)", "basis": "S8", "kind": "stated"},
+    "S4": {"answer": "4 to 17 moves (par), nearly all of them choices; 11-transform needs 17, beyond the default depth of 12", "basis": "environment/levels '# par:' (solver)", "kind": "stated"},
+    "S5": {"answer": "no effect-desireds on the moves at first; search control A-9 instead", "basis": "spec A-9", "kind": "assumption"},
+    "Q1": {"answer": "no", "basis": "as S1", "kind": "assumption"},
+    "Q7": {"answer": "no monotone progress measure: rule-making moves go away from the WIN object", "basis": "levels 04, 06, 11", "kind": "assumption"}
+  },
+  "flags": {
+    "iterative-step": "operator",
+    "cost-metric": "none",
+    "optimize": false,
+    "max-evaluation-depth": 18
+  },
+  "flag_notes": {
+    "max-evaluation-depth": "max(12, longest par 17) + 1, per L16-045; the probe decides whether it stays",
+    "learning": "default chunk only (L5-021); one level per run, so chunks do not carry between levels unless saved"
+  },
+  "search_control": {
+    "repeat_control": {"props": [["thing", "kind"], ["thing", "gone"], ["word", "gone"]], "rel": "at", "basis": "spec A-9(a), L14-068"},
+    "evaluate_first": {"item": "SC-1", "text": "moves that bring a YOU object closer to a WIN object", "basis": "spec A-9(b), L15-026; suspended in library v2.47"}
+  },
+  "probes": {"P6": "not run: needs the stage 3 agent"},
+  "measured": {}
+}
