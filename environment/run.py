@@ -1,7 +1,10 @@
 """Run a Soar agent against one level of the puzzle engine.
 
     python scripts/soar_env.py python environment/run.py --level 01-first-steps \
-        --agent environment/test-agent/baba-io.soar --max-moves 200
+        --agent environment/test-agent/baba-io.soar --max-moves 200 [--kernel lite]
+
+`--kernel lite` (or BABA_KERNEL=lite) runs on Soar-Lite-Rust instead of Soar 9.6.6;
+see environment/kernel.py.
 
 `scripts/soar_env.py` puts the project root, soar-env-factory, pysoarlib and
 SOAR_HOME on the path. The harness never halts Soar: the agent halts itself on
@@ -17,6 +20,13 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
+
+from environment import kernel  # noqa: E402
+
+if __name__ == "__main__" and "--kernel" in sys.argv:
+    kernel.select(sys.argv[sys.argv.index("--kernel") + 1])
+else:
+    kernel.select()
 
 from pysoarlib.Config import Config  # noqa: E402
 from pysoarlib.SoarClient import SoarClient  # noqa: E402
@@ -57,6 +67,7 @@ def run(level: str, agent: Path, max_moves: int | None, max_decisions: int,
             objects_created=connector.objects.created,
             objects_removed=connector.objects.removed,
             srand=srand,
+            kernel=kernel.selected(),
         )
     finally:
         client.kill()
@@ -70,6 +81,8 @@ def main(argv=None) -> int:
     ap.add_argument("--max-moves", type=int, default=200)
     ap.add_argument("--max-decisions", type=int, default=2000)
     ap.add_argument("--srand", type=int, default=7)
+    ap.add_argument("--kernel", choices=("soar", "lite"), default=kernel.selected(),
+                    help="Soar 9.6.6 (default) or Soar-Lite-Rust; chosen before pysoarlib loads")
     ap.add_argument("--port", type=int, default=0, help="12121 for live MCP debugging")
     ap.add_argument("--show-state", action="store_true")
     ap.add_argument("--verbose", action="store_true")
