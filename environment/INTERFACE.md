@@ -16,7 +16,17 @@ Written against **pattern version 2.5** of
 | `environment/adapter.py` | `BabaAdapter(EnvironmentAdapter)`: projection and action schema |
 | `environment/connector.py` | `BabaConnector(SoarEnvConnector)`: adds keyed `^object` and `^rule` collections (gap G-7, §4) |
 | `environment/run.py` | wires adapter and connector to `SoarClient`; one level per run |
+| `environment/kernel.py` | picks the kernel: Soar 9.6.6 (default) or Soar-Lite-Rust (`--kernel lite`, or `BABA_KERNEL=lite`) |
 | `environment/test-agent/baba-io.soar` | bare I/O test agent: random moves, retracts commands, halts on `^gameover` |
+
+**Kernels.** The same run works on Soar 9.6.6 and on Soar-Lite-Rust. `--kernel lite` binds
+pysoarlib's `Python_sml_ClientInterface` import to Soar-Lite's `soarlite.sml` before pysoarlib
+loads. Nothing else changes. Soar-Lite's Python package is found at `SOARLITE_PYTHON`, or by
+default at `../Soar-Lite-Rust/python`. It needs the pysoarlib calls from Soar-Lite-Rust PR 3 and
+a built `_soarlite` module (Windows: `cargo build --release -p soar-py --no-default-features`,
+then copy `target/release/_soarlite.dll` to `python/soarlite/_soarlite.pyd`). Measured on
+2026-12-11: `tests/run_tests.py` passes on both kernels, and level 1 at srand 5 is won in 59
+moves and 118 decisions on each.
 
 Content policy: original object vocabulary (`bot`, `wall`, `rock`, `flag`,
 `water`, `lava`, `skull`, `key`, `tile`, `gem`) and original levels only. No
