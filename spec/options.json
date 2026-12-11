@@ -1,8 +1,8 @@
 {
   "task": "baba",
-  "status": "draft for review, 2026-12-11; flags to be confirmed by probe P6 after stage 3 builds the agent",
+  "status": "spec approved by John 2026-12-11 (D-1 given, D-2 look-ahead, D-3 any win); flags to be confirmed by probe P6 after stage 3 builds the agent",
   "answers": {
-    "S1": {"answer": "no", "basis": "S15: 'The goal is to win the level.' No costs; par is reported, not required (spec D-3, A-10)", "kind": "assumption"},
+    "S1": {"answer": "no", "basis": "S15: 'The goal is to win the level.' No costs; par is reported, not required (spec D-3, A-10)", "kind": "stated"},
     "S2": {"answer": "any solution acceptable", "basis": "S15; levels have several solutions (e.g. 13-capstone)", "kind": "stated"},
     "S3": {"answer": "several real alternatives at almost every step (4 moves + wait)", "basis": "S8", "kind": "stated"},
     "S4": {"answer": "4 to 17 moves (par), nearly all of them choices; 11-transform needs 17, beyond the default depth of 12", "basis": "environment/levels '# par:' (solver)", "kind": "stated"},

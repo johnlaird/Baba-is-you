@@ -1,10 +1,10 @@
 # BaBa: task specification
 
-**Status: draft for John's approval (11 December 2026).** Written from `spec/english-input.txt`
-(statements S1 to S16) and the stage 1 contract in `environment/INTERFACE.md`. Three decisions
-are John's to make before stage 3 (section 0). The rest follows from them.
+**Status: approved by John, 11 December 2026 (D-1 given, D-2 look-ahead, D-3 any win).** Written
+from `spec/english-input.txt` (statements S1 to S16) and the stage 1 contract in
+`environment/INTERFACE.md`.
 
-## 0. Decisions for John
+## 0. Decisions (John, 11 Dec 2026: all as recommended)
 
 | | decision | recommendation | effect if chosen otherwise |
 |---|---|---|---|
