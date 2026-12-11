@@ -67,6 +67,8 @@ Every clause names the statements it formalizes.
 | G-2 | One turn in several ordered phases (S9 to S12) | An operator's effects are all judged on the state before the action, and there is no phase sequencing other than goal phases (L8-026) | agentgen | A `^turn-phase` property and monotonic resolution operators. Ordering rules not expressible go in `_escape-turn-phases.soar` |
 | G-3 | Objects destroyed and created (S7, S12) | Universal conditions expand over the initial world's objects, so objects must not be created or destroyed (WorldSpec README, Limits) | agentgen | `gone` flag and in-place `kind` change (C-10). The input mapping keys world objects by the environment's `^id`. Because a transformed thing gets a new `^id` in the environment, `input.soar` re-identifies it by cell and kind (A-7) |
 | G-4 | Every YOU object moves at once (S9) | `each` effects fire per match on the pre-action state, so two YOU objects pushing into one another are judged against stale positions | agentgen | Accept the per-match reading for one YOU object (every level has one). Flag multi-YOU levels as out of scope until lifted (A-3) |
+| G-5 | The world differs per level and comes from `^io` (S16) | The compiled initialize operator builds the world file's objects, and repeated-situation control names them (found in stage 3) | agentgen | `_escape-world-from-io.soar`: build cells, items and relations from `^game` and `^observation`, in place of `initialize-baba` |
+| G-6 | `resolve` and `settle` are internal to a turn (S9 to S12) | Every task operator becomes an output command on the top state; WorldSpec has no internal-only operator (found in stage 3) | agentgen | On the top state the world is re-read from `^io` after each command, so the phase stays `player`; an escape rule rejects `resolve`/`settle` there |
 
 ## 4. ^io contract
 
@@ -97,6 +99,9 @@ This is the contract in `environment/INTERFACE.md`, section 2, as the task reads
 | A-8 | intent | S14 | Undo and restart are not planned with. The agent may restart if it reaches a state with no YOU (a reactive rule, not look-ahead) |
 | A-9 | intent | none | Search control, not from the English (to confirm with John): (a) repeated-situation control over object positions and `gone`, per L14-068; (b) evaluate first the moves that bring a YOU object closer to a WIN object, per L15-026, when the library honours the marks again |
 | A-10 | intent | S15 | D-3: any win. Par is reported by the test runner, not optimized |
+| A-11 | intent | S2, S3, S6 | (stage 3) Things and word tiles are one type, `item`, with `kind` (`text` for a word tile), `word`, `wclass`, `complement`, `solid`, `dir`, `gone`. Pushed objects keep their facing |
+| A-12 | intent | S4, S6 | (stage 3) A static `pattern(noun, and1, is, and2, complement)` relation lists every sentence shape's cells. Phantom cells hold a phantom AND and the sentence TEXT IS PUSH, so word tiles get PUSH by an ordinary rule |
+| A-13 | intent | S8 | (stage 3) The wait operator is named `idle` (W-NAM-006 reserves `wait`); the environment takes `idle` as `wait` |
 
 ## 6. Derived test scenarios
 

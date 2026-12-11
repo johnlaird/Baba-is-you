@@ -32,8 +32,9 @@ class BabaAdapter(EnvironmentAdapter):
     default_variant = LEVELS[0] if LEVELS else ""
     output_command = "command"
 
-    #: Every action takes no parameters (C-07, C-14).
-    ACTIONS = {action: {} for action in ACTIONS}
+    #: Every action takes no parameters (C-07, C-14). `idle` is a synonym of `wait`, for agents in
+    #: which `wait` is a reserved operator name (World-Conventions W-NAM-006).
+    ACTIONS = {action: {} for action in ACTIONS + ("idle",)}
 
     # -- lifecycle ---------------------------------------------------------
 
@@ -105,6 +106,8 @@ class BabaAdapter(EnvironmentAdapter):
         return self.env.last_action_status == "failed"
 
     def encode_action(self, action: str, params: dict) -> str:
+        if action == "idle":
+            return "wait"
         if action not in ACTIONS:
             raise HarnessError(f"unknown action {action!r}")
         return action

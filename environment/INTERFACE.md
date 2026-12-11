@@ -135,13 +135,14 @@ convenience: the engine computes it to run the turn. It is mirrored, per C-12.
 
     ^io.output-link
        ^command
-          ^action      up | down | left | right | wait | undo | restart
+          ^action      up | down | left | right | wait | idle | undo | restart
           ^status      complete | failed | error   written by the harness
 
 | action | parameters | encodes to |
 |---|---|---|
 | `up` `down` `left` `right` | none | `Engine.step("<dir>")` |
 | `wait` | none | `Engine.step("wait")`: the world turns, YOU does not move |
+| `idle` | none | the same as `wait`; for agents whose operator name `wait` is reserved (W-NAM-006). `^last-action` reports `wait` |
 | `undo` | none | `Engine.step("undo")`: `failed` when there is no history |
 | `restart` | none | `Engine.step("restart")`: undoable |
 

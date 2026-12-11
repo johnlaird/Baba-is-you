@@ -6,3 +6,7 @@
 pushd ../.dependencies/competencies/soar-library
 source soar-library.soar
 popd
+
+pushd baba
+source baba.soar
+popd
