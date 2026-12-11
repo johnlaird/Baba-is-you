@@ -1,0 +1,12 @@
+profile-baseline.log.txt
+[INITIAL]
+# General-purpose profiling config
+# Collects aggregate stats and full firing counts
+watch 1
+
+[LOOP]
+run -d 1
+
+[END]
+stats
+production firing-counts -f

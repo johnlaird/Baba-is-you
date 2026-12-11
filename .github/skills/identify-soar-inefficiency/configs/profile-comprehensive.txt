@@ -1,0 +1,24 @@
+profile-comprehensive.log.txt
+[INITIAL]
+# Comprehensive profiling configuration
+# Captures firing counts, Rete tokens, and allows manual inspection of partial match costs
+# Use this for complete before/after optimization comparisons
+watch 1
+
+[LOOP]
+# Print the 10 productions with the most Rete tokens (memory usage)
+production memory-usage 10
+
+# To add partial match cost monitoring for specific suspect productions:
+# Uncomment and replace with actual production names:
+# production matches monitor*potential-moves*duplicate-move-warning
+# production matches elaborate*feedback-consistency
+# production matches preference*guess-peg*equally-constrained*indifferent
+
+# Run one elaboration phase to advance the agent
+run -e 1
+
+[END]
+# Final statistics and complete firing count report
+stats
+production firing-counts -f

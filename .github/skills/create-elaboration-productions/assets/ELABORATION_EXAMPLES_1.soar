@@ -1,0 +1,90 @@
+# Elaboration Production Examples - Set 1
+
+This file contains placeholder stubs for elaboration production examples.
+These will be completed with specific, working examples from real Soar agents.
+
+## Basic Entailment Examples
+
+Example stub: Blockworld clear status (courtesy of Example-Soar-Agents/BW-Hierarchical/elaborations/clear.soar)
+```soar
+# If a block does not have another block ontop of it, it is clear.
+
+sp {P1*elaborate*block*clear
+   (state <s> ^object <block>
+             -^gripper.holding <block>
+             -^ontop.bottom-block <block>)
+-->
+   (<s> ^clear <block>)
+}
+
+# Table is always clear
+
+sp {P2*elaborate*table*clear
+   (state <s> ^object <object>)
+   (<object> ^type table)
+-->
+   (<s> ^clear <object>)
+}
+```
+
+## Placeholder: Desired examples
+
+Example stub: Desired elaboration in the blocks world (courtesy of Example-Soar-Agents/BW-Hierarchical/BW-Hierarchical/elaborations/in-place.soar)
+```soar
+# The table is always an inplace-object
+sp {elaborate*state*inplace-object*table
+   (state <s> ^object <table>)
+   (<table> ^name table)
+-->
+   (<s> ^inplace-object <table>)}
+
+# If a there is a desired ontop relationship and the bottom block is an inplace-object, 
+# and the ontop block is desired to be on the bottom block, then the top block is also an inplace-object
+sp {elaborate*state*object-on-inplace
+   (state <s> ^desired.ontop <ontop-desired>
+              ^inplace-object <blockB>
+              ^ontop <ontop-state>)
+   (<ontop-desired> ^top-block <blockA>
+              ^bottom-block <blockB>)
+   (<ontop-state> ^top-block <blockA>
+              ^bottom-block <blockB>)
+-->
+   (<s> ^inplace-object <blockA>)}
+
+```
+
+## Placeholder: Simple spatial and numerical entailments
+
+[TO BE COMPLETED: Examples of elaborations that count items, collect data from multiple WMEs]
+
+Example stub: Compute spatial relations and values in cart-pole (courtesy of cart-pole-example/elaborations/left-right.soar)
+```soar
+# If the pole angle is non-negative, the pole is leaning right
+sp {elaborate*pole-pos*side-right
+    (state <s> ^name left-right
+               ^io.input-link.gym <gym>
+               ^cart-pole.pole <pole>)
+    (<gym> ^pole-angle <pole-pos> >= 0.)
+-->
+    (<pole> ^side right)
+    }
+
+# Compute the absolute distance of the pole angle from vertical (distance = angular displacement)
+sp {elaborate*pole-pos*distance
+    (state <s> ^name left-right
+               ^io.input-link.gym <gym>
+               ^cart-pole.pole <pole>)
+    (<gym> ^pole-angle <pole-pos>)
+-->
+    (<pole> ^dist (abs <pole-pos>))
+    }
+```
+
+## Notes
+
+Each example should include:
+1. Full working Soar code
+2. Explanation of what the elaboration does
+3. What conditions trigger it
+4. What WMEs it creates
+5. When/why it retracts

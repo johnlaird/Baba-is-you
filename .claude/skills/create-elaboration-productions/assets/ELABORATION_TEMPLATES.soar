@@ -1,0 +1,99 @@
+# Elaboration Production Templates
+
+Reusable templates for common elaboration scenarios. In order to use these templates, replace placeholders (represented as ?CamelCase?) with specific names and 
+attributes relevant to the elaboration(s) being implemented.
+
+## Template 1: Simple Computation
+
+Copy and modify for basic derived facts:
+
+```soar
+sp {elaborate*state*?SourceAttr?*sum*components
+   (state <s> ^?SourceAttr? <source>)
+   (<source> ^component1 <c1>
+             ^component2 <c2>)
+   -->
+   (<s> ^<source> (+ <c1> <c2>))
+}
+```
+
+## Template 2: Conditional Status Flag
+
+Copy and modify for condition-based elaborations:
+
+```soar
+sp {elaborate*object*?Attribute?*above-threshold*true
+   (state <s> ^objects.object <o>)
+   (<o> ^?Attribute? <attr>)
+   (<attr> ^value {> <thresh> <value>}
+              ^threshold <thresh>)
+   -->
+   (<attr> ^above-threshold true)
+}
+```
+
+## Template 3: Aggregation
+
+Copy and modify for ensuring a set is complete:
+
+```soar
+# Note that is an example of a set with three unique objects sharing a property
+# The negative condition ensures no fourth object with the same property exists
+sp {elaborate*objects*set*complete   
+   (state <s> ^objects <obs>)
+   (<obs> ^object <o1> {<> <o1> <o2>} {<> <o1> <> <o2> <o3>})
+   (<o1> ^property <prop>)
+   (<o2> ^property <prop>)
+   (<o3> ^property <prop>)
+   -{(<obs> ^object {<> <o1> <> <o2> <> <o3> <o4>})
+     (<o4> ^property <prop>)}
+   -->
+   (<s> ^set-complete <sc>)
+   (<sc> ^count 3
+         ^property <prop>)
+}
+```
+
+## Template 4: Initialization
+
+Copy and modify for state setup
+
+```soar
+sp {elaborate*initialize*?Component?
+   (state <s> ^superstate nil
+              ^problem-space.specification.component <ps-component>)
+   (<ps-component> ^name ?Component? ^default-value <default-value>)
+   -->
+   (<s> ^?Component? <com-id>)
+   (<com-id> ^initialized true
+         ^value <default-value>)
+}
+```
+
+## Template 5: Chained Elaboration
+
+Copy and modify for multi-step pipelines:
+
+```soar
+sp {elaborate*process*intermediate-result
+   (state <s> ^input <input>
+              ^process <process>)
+   -->
+   (<process> ^intermediate-result <input>)
+}
+    
+sp {elaborate*process*final-result
+   (state <s> ^process <process>
+              ^input <additional-input>)
+   (<process> ^intermediate-result <intermediate>)
+   -->
+   (<process> ^final-result (+ <intermediate> <additional-input>))
+}
+```
+
+## Notes
+
+- Replace `?CamelCase?` placeholders with your actual attribute names
+- Keep rule names descriptive: `elaborate*data-structure*description`
+- Always include conditions that test for **existence** of sources
+- NEVER include negative tests for entailment that the rule will create

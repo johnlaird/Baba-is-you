@@ -1,0 +1,58 @@
+# Operator Production Templates
+
+Template files for common operator patterns. Copy and customize these templates when creating new operators.
+In order to use these templates, replace placeholders (represented as ?CamelCase?) with specific names and 
+attributes relevant to the operator being implemented.
+
+
+## Template 1: Propose Operator based on a specific state condition
+```soar
+sp {propose*?OperatorName?
+   (state <s> ^problem-space <ps>
+              ^?RelevantStateAttr? <rs>)
+   (<ps> ^name <problem-space-name>)
+   (<rs> ^?RelevantAttribute? <value>)
+   -->
+   (<s> ^operator <o> +)
+   (<op> ^name ?OperatorName?
+         ^?RelevantAttribute? <value>)
+}
+```
+
+# Apply Operator (and note that it changes the state condition that triggered its proposal)
+```soar
+sp {apply*?OperatorName?
+   (state <s> ^operator <o>
+              ^?RelevantStateAttr? <rs>)
+   (<o> ^name ?OperatorName?
+        ^?RelevantAttribute? <value>)
+   (<rs> ^?RelevantAttribute? <value>)
+   -->
+   (<s> ^?RelevantAttribute? <value> - (+ <value> 1)) # Remove old value and increment it by 1
+}
+```
+
+
+### Template 2: Propose an operator based on the absence of a target state in WM.
+
+```soar
+sp {propose*?OperatorName?
+   (state <s> ^name <problem-space>
+              ^<object> <obj>)
+   (<obj> ^?RRequiredCondition? <value>
+         -^?TargetState?)
+-->
+   (<s> ^operator <op> +)
+   (<op> ^name ?OperatorName?)
+}
+
+sp {apply*?OperatorName?
+   (state <s> ^operator <op>
+              ^<object> <obj>)
+   (<op> ^name ?OperatorName?)
+-->
+   (<obj> ^?TargetState? true)
+}
+```
+
+

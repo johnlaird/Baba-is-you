@@ -1,0 +1,12 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Attach Soar Kernel (Port 12121)",
+      "type": "soar-sml",
+      "request": "attach",
+      "host": "127.0.0.1",
+      "port": 12121
+    }
+  ]
+}

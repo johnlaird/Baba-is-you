@@ -1,0 +1,22 @@
+profile-match-costs.log.txt
+[INITIAL]
+# Monitor match costs for suspect productions
+# Edit the LOOP section to list specific productions to investigate
+watch 1
+# If known, can run some number of decisions until the expensive rule starts to get expensive to match...
+# run -d XX
+# Turn on higher watch level for tracing an expensive match rule once you have localized it
+# watch 5
+
+[LOOP]
+# Must always end the loop with a command to run Soar at least one phase
+# Replace these with the actual production names to monitor:
+# production matches <suspect-production-1>
+# production matches <suspect-production-2>
+# Print the 10 productions with the most memory usage for the current match set
+production memory-usage 10
+run -e 1
+
+[END]
+stats
+production firing-counts -f

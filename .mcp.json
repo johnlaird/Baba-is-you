@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "soar": {
+      "command": "node",
+      "args": [
+        "scripts/mcp_proxy.js"
+      ]
+    }
+  }
+}

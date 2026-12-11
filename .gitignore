@@ -1,0 +1,18 @@
+# Populated pinned repositories & downloaded runtime
+.dependencies/
+
+# Local machine overrides & secrets
+.env.local
+
+# Build, Python, Node, Lean, & Soar scratch artifacts
+__pycache__/
+*.pyc
+.pytest_cache/
+.lake/
+*.olean
+node_modules/
+logs/
+*.log
+*.sqlite
+*.db
+~$*

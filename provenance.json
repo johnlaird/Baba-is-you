@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "description": "Pinned compatible MVRP repository versions materialized into .dependencies/ by scripts/initialize.py",
+  "soar_runtime": {
+    "minimum_version": "9.6.6a2",
+    "recommended_build": "Soar 9.6.6a2-draft-20261210 (fix/lean4-kernel-defects; stock 9.6.6 is NOT supported)",
+    "env_var": "SOAR_HOME"
+  },
+  "dependencies": {
+    "conventions": {
+      "repo": "scijones/conventions",
+      "url": "https://github.com/scijones/conventions.git",
+      "ref": "v8.2.1",
+      "commit": "393678b9207a05446641a150329387f2f28e3266",
+      "role": "Normative Soar, World (v8, 681 rows), VisualSoar, and ^io conventions + authoring guides (John)"
+    },
+    "competencies": {
+      "repo": "scijones/competencies",
+      "url": "https://github.com/scijones/competencies.git",
+      "ref": "v2.51.2",
+      "commit": "0e19876c7cadd89ac3f90e7e1ad925ab24e6dffa",
+      "role": "Domain-general runtime Soar competencies (v2.51 + library-datamap.json) + 521-test suite (v1.54)"
+    },
+    "agentgen": {
+      "repo": "scijones/agentgen",
+      "url": "https://github.com/scijones/agentgen.git",
+      "ref": "v0.4.2",
+      "commit": "5505f70d6739f5dd80dd06517f5e672a1d8db818",
+      "role": "Lean 4 + Python compilers, checkers (worldcheck, cmcsoar/soar-lean, rosiegen, familygen, worldgen), tools, & corpora"
+    },
+    "soar-env-factory": {
+      "repo": "Center-for-Integrated-Cognition/soar-env-factory",
+      "url": "https://github.com/Center-for-Integrated-Cognition/soar-env-factory.git",
+      "ref": "main",
+      "commit": "90ebe44e0ad9f2f1b1e7895b048cdd88562a1ac8",
+      "role": "External environment integration pattern (v2.5), shared SML episode harness, & environment interfaces (Bob)"
+    },
+    "pysoarlib": {
+      "repo": "Center-for-Integrated-Cognition/pysoarlib",
+      "url": "https://github.com/Center-for-Integrated-Cognition/pysoarlib.git",
+      "ref": "main",
+      "commit": "5e65ac33d989b18f51ff6732ecbbadb7b233a4fd",
+      "role": "Python SML client library required by soar-env-factory's shared harness"
+    },
+    "soar-code-extension": {
+      "repo": "THA-Embedded-Systems-Lab/soar-code-extension",
+      "url": "https://github.com/THA-Embedded-Systems-Lab/soar-code-extension.git",
+      "ref": "main",
+      "commit": "d58375da4561459624c6175e70d72e0ebf7ae257",
+      "role": "Unmodified VS Code extension, LSP, DAP debugger, & Soar MCP server (.vsa.json + live port 12121) (Moritz)"
+    }
+  }
+}

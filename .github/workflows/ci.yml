@@ -1,0 +1,71 @@
+name: Project CI
+
+on:
+  pull_request:
+    branches: [main, development]
+    types: [opened, synchronize, reopened, ready_for_review]
+    paths-ignore:
+      - 'README.md'
+      - 'PROVENANCE.md'
+      - 'CLAUDE.md'
+      - 'AGENTS.md'
+      - 'LICENSE'
+      - '.claude/**'
+      - '.github/skills/**'
+      - '.vscode/**'
+  push:
+    branches: [main, development]
+    paths-ignore:
+      - 'README.md'
+      - 'PROVENANCE.md'
+      - 'CLAUDE.md'
+      - 'AGENTS.md'
+      - 'LICENSE'
+      - '.claude/**'
+      - '.github/skills/**'
+      - '.vscode/**'
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+jobs:
+  check-project:
+    # Run skeleton check on soar-agent-template itself; on derived task repos, skip push/PR runs unless
+    # SOAR_CI_CONFIGURED=true is set so unconfigured repos never emit a fake green checkmark!
+    if: >-
+      (github.event_name != 'pull_request' || !github.event.pull_request.draft) &&
+      (github.repository == 'scijones/soar-agent-template' || vars.SOAR_CI_CONFIGURED == 'true' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      HAS_ECOSYSTEM_PAT: ${{ secrets.SOAR_ECOSYSTEM_PAT != '' && 'true' || 'false' }}
+      GH_TOKEN: ${{ secrets.SOAR_ECOSYSTEM_PAT || github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Require configured ecosystem access on derived task repositories
+        if: github.repository != 'scijones/soar-agent-template' && env.HAS_ECOSYSTEM_PAT != 'true'
+        run: |
+          echo "ERROR: Derived task repository CI requires SOAR_ECOSYSTEM_PAT secret and repository variable SOAR_CI_CONFIGURED=true." >&2
+          echo "Run 'python3 scripts/check.py' locally to execute full WorldSpec, MCP, and Soar verification." >&2
+          exit 1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Syntax-check workspace scripts
+        run: |
+          python3 -W error -m py_compile scripts/initialize.py scripts/wrap_vsa_project.py scripts/soar_env.py scripts/provenance_report.py scripts/build.py scripts/check.py
+          node --check scripts/mcp_proxy.js
+      - name: Cache pinned .dependencies/
+        if: env.HAS_ECOSYSTEM_PAT == 'true'
+        uses: actions/cache@v4
+        with:
+          path: .dependencies
+          key: mvrp-deps-${{ runner.os }}-${{ hashFiles('provenance.json') }}
+      - name: Sync pinned .dependencies/ (when SOAR_ECOSYSTEM_PAT secret is configured for private repos)
+        if: env.HAS_ECOSYSTEM_PAT == 'true'
+        run: python3 scripts/initialize.py --deps-only
+      - name: Run unified anti-freewheeling verification gate
+        run: python3 scripts/check.py
+

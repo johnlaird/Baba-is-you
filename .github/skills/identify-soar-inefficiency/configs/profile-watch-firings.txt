@@ -1,0 +1,12 @@
+profile-watch-firings.log.txt
+[INITIAL]
+# Logs every production firing for sequence analysis
+# WARNING: produces large logs — use for targeted runs only
+watch 4
+
+[LOOP]
+run -d 1
+
+[END]
+stats
+production firing-counts -f

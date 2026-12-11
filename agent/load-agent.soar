@@ -1,0 +1,8 @@
+## Master loader for this agent project.
+## Keep `load-agent.soar` as the ONLY `.soar` file directly inside `agent/` so
+## `soar-env-factory`'s `--agent-dir agent` discovers it unambiguously.
+## `python3 scripts/build.py` appends the agent's VisualSoar project (`agent/<agent>/<agent>.soar`) below.
+
+pushd ../.dependencies/competencies/soar-library
+source soar-library.soar
+popd
