@@ -1,0 +1,28 @@
+## output.soar -- BaBa: commands and the end of the episode (IO-021, IO-022, L3-093).
+## The commands themselves are written by the library from the generated output map (L10-018): ^command ^action
+## up | down | left | right | idle (environment/INTERFACE.md, section 2.2); the generated *environment-effect rules
+## apply a completed command to the top-state world. This file holds the end of the episode.
+
+## Halt on the environment's end-of-episode signal (IO-022), once the world holds every effect it has been told of
+## (L3-093): no completed command is waiting for its effect, and the turn has been resolved (phase player).
+sp {baba*propose*halt
+   (state <s> ^superstate nil
+              ^name baba
+              ^percept.gameover true
+              ^world.objects.turn.phase player
+              ^io.output-link <ol>)
+  -{(<ol> ^command <c>)
+    (<c> ^status complete
+        -^effect-applied true)}
+-->
+   (<s> ^operator <o> + >)
+   (<o> ^name halt
+        ^task-operator false)
+}
+
+sp {baba*apply*halt
+   (state <s> ^operator.name halt)
+-->
+   (write (crlf) |Episode over: halt.| (crlf))
+   (halt)
+}

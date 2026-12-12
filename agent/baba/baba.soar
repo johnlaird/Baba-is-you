@@ -1,0 +1,3 @@
+pushd baba
+source baba_source.soar
+popd

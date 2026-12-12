@@ -1,0 +1,23 @@
+BaBa: English input (written 11 December 2026 by Claude, supervised by John E. Laird, from the
+stage 1 environment in environment/engine.py and environment/INTERFACE.md; no Soar rules were read)
+
+Statements, numbered (the input to formalization):
+ 1. The level is a rectangular grid of cells. Each cell holds zero or more objects.
+ 2. An object is either a thing (bot, wall, rock, flag, water, lava, skull, key, tile, gem) or a word tile.
+ 3. A word is a noun (BOT, WALL, ROCK, FLAG, WATER, LAVA, SKULL, KEY, TILE, GEM), the operator IS or AND, or a property (YOU, WIN, STOP, PUSH, DEFEAT, SINK, HOT, MELT, MOVE).
+ 4. A rule is a line of adjacent word tiles that reads, left to right along a row or top to bottom down a column, a noun, then optionally AND and another noun any number of times, then IS, then a noun or a property, then optionally AND and another noun or property any number of times.
+ 5. The rules are whatever sentences the word tiles currently spell. Moving a word tile can make a rule or break one.
+ 6. A rule "N IS P", where P is a property, gives every thing of kind N that property. Word tiles always have PUSH.
+ 7. A rule "N IS M", where M is a noun, turns every thing of kind N into a thing of kind M, unless the rule "N IS N" also holds.
+ 8. In one turn you choose up, down, left, right or wait.
+ 9. On up, down, left or right, every YOU thing tries to step one cell that way. A step is blocked by the edge of the grid or by a STOP thing that is not PUSH. A PUSH object in the way is pushed one cell the same way, and so on along the line; if anything in that line cannot move, nothing in it moves. A blocked move still uses the turn.
+10. After that, every MOVE thing steps one cell in the direction it faces; if it is blocked it turns around and tries once more.
+11. Then the rules are read again and every transformation happens.
+12. Then, in each cell: a SINK thing and everything else in its cell are destroyed; a YOU thing in a cell with a DEFEAT thing is destroyed; a MELT thing in a cell with a HOT thing is destroyed.
+13. You win the level when a YOU thing is in the same cell as a WIN thing.
+14. If nothing is YOU, you cannot move anything; you may still undo the last turn or restart the level.
+15. The goal is to win the level.
+16. Each run plays one level and ends when the environment says the episode is over: a win, or a cap on the number of moves.
+
+Source of the task: the rule-pushing puzzle genre; the levels are BaBa's own (environment/levels).
+Kind of agent: state-space search with look-ahead over an internal model of the mechanics, acting through ^io.

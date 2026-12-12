@@ -49,5 +49,11 @@
       "commit": "d58375da4561459624c6175e70d72e0ebf7ae257",
       "role": "Unmodified VS Code extension, LSP, DAP debugger, & Soar MCP server (.vsa.json + live port 12121) (Moritz)"
     }
+  },
+  "agent": {
+    "name": "baba",
+    "mode": "worldspec-py",
+    "spec_py": "design/baba-spec.py",
+    "world_file": "design/init.world"
   }
 }

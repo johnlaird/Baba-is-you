@@ -1,0 +1,31 @@
+{
+  "task": "baba",
+  "status": "spec approved by John 2026-12-11 (D-1 given, D-2 look-ahead, D-3 any win); flags to be confirmed by probe P6 after stage 3 builds the agent",
+  "answers": {
+    "S1": {"answer": "no", "basis": "S15: 'The goal is to win the level.' No costs; par is reported, not required (spec D-3, A-10)", "kind": "stated"},
+    "S2": {"answer": "any solution acceptable", "basis": "S15; levels have several solutions (e.g. 13-capstone)", "kind": "stated"},
+    "S3": {"answer": "several real alternatives at almost every step (4 moves + wait)", "basis": "S8", "kind": "stated"},
+    "S4": {"answer": "4 to 17 moves (par), nearly all of them choices; 11-transform needs 17, beyond the default depth of 12", "basis": "environment/levels '# par:' (solver)", "kind": "stated"},
+    "S5": {"answer": "no effect-desireds on the moves at first; search control A-9 instead", "basis": "spec A-9", "kind": "assumption"},
+    "Q1": {"answer": "no", "basis": "as S1", "kind": "assumption"},
+    "Q7": {"answer": "no monotone progress measure: rule-making moves go away from the WIN object", "basis": "levels 04, 06, 11", "kind": "assumption"}
+  },
+  "flags": {
+    "iterative-step": "cost",
+    "cost-metric": "unit",
+    "cost-quantum": 1,
+    "optimize": false,
+    "max-evaluation-depth": 20
+  },
+  "flag_notes": {
+    "iterative-step": "levels pass (12 Dec 2026): cost, with step cost 1 for a move and 0 for resolve and settle, so a turn is one search step; with operator each turn used 3 depth; tie-impasse with cost-metric none made selection-world continue at random. cost-quantum 1 raises the cap one move at a time. Estimate of the remaining cost: G-9",
+    "max-evaluation-depth": "with iterative-step cost it bounds the number of cap increases: 20 covers the longest par (17) above the first estimate",
+    "learning": "default chunk only (L5-021); one level per run, so chunks do not carry between levels unless saved. Stage 4: chunking turned off for now (G-8, agent/baba/baba/_escape-learning-off.soar): building chunks stalls for minutes on level 03"
+  },
+  "search_control": {
+    "repeat_control": {"props": [["thing", "kind"], ["thing", "gone"], ["word", "gone"]], "rel": "at", "basis": "spec A-9(a), L14-068"},
+    "evaluate_first": {"item": "SC-1", "text": "moves that bring a YOU object closer to a WIN object", "basis": "spec A-9(b), L15-026; suspended in library v2.47; done instead as the estimate of the remaining cost (G-9)"}
+  },
+  "probes": {"P6": "not run: needs the stage 3 agent"},
+  "measured": {}
+}

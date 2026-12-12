@@ -1,0 +1,624 @@
+objid 1
+category cell
+name c0-0
+x 0
+y 0
+
+objid 2
+category cell
+name c1-0
+x 1
+y 0
+
+objid 3
+category cell
+name c2-0
+x 2
+y 0
+
+objid 4
+category cell
+name c3-0
+x 3
+y 0
+
+objid 5
+category cell
+name c4-0
+x 4
+y 0
+
+objid 6
+category cell
+name c5-0
+x 5
+y 0
+
+objid 7
+category cell
+name c6-0
+x 6
+y 0
+
+objid 8
+category cell
+name c0-1
+x 0
+y 1
+
+objid 9
+category cell
+name c1-1
+x 1
+y 1
+
+objid 10
+category cell
+name c2-1
+x 2
+y 1
+
+objid 11
+category cell
+name c3-1
+x 3
+y 1
+
+objid 12
+category cell
+name c4-1
+x 4
+y 1
+
+objid 13
+category cell
+name c5-1
+x 5
+y 1
+
+objid 14
+category cell
+name c6-1
+x 6
+y 1
+
+objid 15
+category cell
+name c0-2
+x 0
+y 2
+
+objid 16
+category cell
+name c1-2
+x 1
+y 2
+
+objid 17
+category cell
+name c2-2
+x 2
+y 2
+
+objid 18
+category cell
+name c3-2
+x 3
+y 2
+
+objid 19
+category cell
+name c4-2
+x 4
+y 2
+
+objid 20
+category cell
+name c5-2
+x 5
+y 2
+
+objid 21
+category cell
+name c6-2
+x 6
+y 2
+
+objid 22
+category cell
+name c0-3
+x 0
+y 3
+
+objid 23
+category cell
+name c1-3
+x 1
+y 3
+
+objid 24
+category cell
+name c2-3
+x 2
+y 3
+
+objid 25
+category cell
+name c3-3
+x 3
+y 3
+
+objid 26
+category cell
+name c4-3
+x 4
+y 3
+
+objid 27
+category cell
+name c5-3
+x 5
+y 3
+
+objid 28
+category cell
+name c6-3
+x 6
+y 3
+
+objid 29
+category cell
+name c0-4
+x 0
+y 4
+
+objid 30
+category cell
+name c1-4
+x 1
+y 4
+
+objid 31
+category cell
+name c2-4
+x 2
+y 4
+
+objid 32
+category cell
+name c3-4
+x 3
+y 4
+
+objid 33
+category cell
+name c4-4
+x 4
+y 4
+
+objid 34
+category cell
+name c5-4
+x 5
+y 4
+
+objid 35
+category cell
+name c6-4
+x 6
+y 4
+
+objid 36
+category cell
+name void-noun
+x -1
+y -1
+
+objid 37
+category cell
+name void-is
+x -1
+y -1
+
+objid 38
+category cell
+name void-prop
+x -1
+y -1
+
+objid 39
+category cell
+name void-and
+x -1
+y -1
+
+objid 40
+category direction
+name up
+heading up
+opposite down
+
+objid 41
+category direction
+name down
+heading down
+opposite up
+
+objid 42
+category direction
+name left
+heading left
+opposite right
+
+objid 43
+category direction
+name right
+heading right
+opposite left
+
+objid 44
+category turn
+name turn
+phase player
+
+objid 45
+category item
+name o1
+kind text
+word bot
+wclass noun
+complement yes
+solid no
+dir right
+gone no
+
+objid 46
+category item
+name o2
+kind text
+word is
+wclass is
+complement no
+solid no
+dir right
+gone no
+
+objid 47
+category item
+name o3
+kind text
+word you
+wclass property
+complement yes
+solid no
+dir right
+gone no
+
+objid 48
+category item
+name o4
+kind bot
+word none
+wclass thing
+complement no
+solid no
+dir right
+gone no
+
+objid 49
+category item
+name o5
+kind flag
+word none
+wclass thing
+complement no
+solid no
+dir right
+gone no
+
+objid 50
+category item
+name o6
+kind text
+word flag
+wclass noun
+complement yes
+solid no
+dir right
+gone no
+
+objid 51
+category item
+name o7
+kind text
+word is
+wclass is
+complement no
+solid no
+dir right
+gone no
+
+objid 52
+category item
+name o8
+kind text
+word win
+wclass property
+complement yes
+solid no
+dir right
+gone no
+
+objid 53
+category item
+name ph-text
+kind text
+word text
+wclass noun
+complement yes
+solid no
+dir right
+gone no
+
+objid 54
+category item
+name ph-is
+kind text
+word is
+wclass is
+complement no
+solid no
+dir right
+gone no
+
+objid 55
+category item
+name ph-push
+kind text
+word push
+wclass property
+complement yes
+solid yes
+dir right
+gone no
+
+objid 56
+category item
+name ph-and
+kind text
+word and
+wclass and
+complement no
+solid no
+dir right
+gone no
+
+predicate at
+45 1
+46 2
+47 3
+48 16
+49 20
+50 29
+51 30
+52 31
+53 36
+54 37
+55 38
+56 39
+
+predicate next
+40 8 1
+40 9 2
+40 10 3
+40 11 4
+40 12 5
+40 13 6
+40 14 7
+40 15 8
+40 16 9
+40 17 10
+40 18 11
+40 19 12
+40 20 13
+40 21 14
+40 22 15
+40 23 16
+40 24 17
+40 25 18
+40 26 19
+40 27 20
+40 28 21
+40 29 22
+40 30 23
+40 31 24
+40 32 25
+40 33 26
+40 34 27
+40 35 28
+41 1 8
+41 2 9
+41 3 10
+41 4 11
+41 5 12
+41 6 13
+41 7 14
+41 8 15
+41 9 16
+41 10 17
+41 11 18
+41 12 19
+41 13 20
+41 14 21
+41 15 22
+41 16 23
+41 17 24
+41 18 25
+41 19 26
+41 20 27
+41 21 28
+41 22 29
+41 23 30
+41 24 31
+41 25 32
+41 26 33
+41 27 34
+41 28 35
+42 2 1
+42 3 2
+42 4 3
+42 5 4
+42 6 5
+42 7 6
+42 9 8
+42 10 9
+42 11 10
+42 12 11
+42 13 12
+42 14 13
+42 16 15
+42 17 16
+42 18 17
+42 19 18
+42 20 19
+42 21 20
+42 23 22
+42 24 23
+42 25 24
+42 26 25
+42 27 26
+42 28 27
+42 30 29
+42 31 30
+42 32 31
+42 33 32
+42 34 33
+42 35 34
+43 1 2
+43 2 3
+43 3 4
+43 4 5
+43 5 6
+43 6 7
+43 8 9
+43 9 10
+43 10 11
+43 11 12
+43 12 13
+43 13 14
+43 15 16
+43 16 17
+43 17 18
+43 18 19
+43 19 20
+43 20 21
+43 22 23
+43 23 24
+43 24 25
+43 25 26
+43 26 27
+43 27 28
+43 29 30
+43 30 31
+43 31 32
+43 32 33
+43 33 34
+43 34 35
+
+predicate pattern
+36 39 37 39 38
+1 39 2 39 3
+1 2 4 39 5
+1 39 2 4 5
+1 2 4 6 7
+2 39 3 39 4
+2 3 5 39 6
+2 39 3 5 6
+3 39 4 39 5
+3 4 6 39 7
+3 39 4 6 7
+4 39 5 39 6
+5 39 6 39 7
+8 39 9 39 10
+8 9 11 39 12
+8 39 9 11 12
+8 9 11 13 14
+9 39 10 39 11
+9 10 12 39 13
+9 39 10 12 13
+10 39 11 39 12
+10 11 13 39 14
+10 39 11 13 14
+11 39 12 39 13
+12 39 13 39 14
+15 39 16 39 17
+15 16 18 39 19
+15 39 16 18 19
+15 16 18 20 21
+16 39 17 39 18
+16 17 19 39 20
+16 39 17 19 20
+17 39 18 39 19
+17 18 20 39 21
+17 39 18 20 21
+18 39 19 39 20
+19 39 20 39 21
+22 39 23 39 24
+22 23 25 39 26
+22 39 23 25 26
+22 23 25 27 28
+23 39 24 39 25
+23 24 26 39 27
+23 39 24 26 27
+24 39 25 39 26
+24 25 27 39 28
+24 39 25 27 28
+25 39 26 39 27
+26 39 27 39 28
+29 39 30 39 31
+29 30 32 39 33
+29 39 30 32 33
+29 30 32 34 35
+30 39 31 39 32
+30 31 33 39 34
+30 39 31 33 34
+31 39 32 39 33
+31 32 34 39 35
+31 39 32 34 35
+32 39 33 39 34
+33 39 34 39 35
+1 39 8 39 15
+1 8 22 39 29
+1 39 8 22 29
+2 39 9 39 16
+2 9 23 39 30
+2 39 9 23 30
+3 39 10 39 17
+3 10 24 39 31
+3 39 10 24 31
+4 39 11 39 18
+4 11 25 39 32
+4 39 11 25 32
+5 39 12 39 19
+5 12 26 39 33
+5 39 12 26 33
+6 39 13 39 20
+6 13 27 39 34
+6 39 13 27 34
+7 39 14 39 21
+7 14 28 39 35
+7 39 14 28 35
+8 39 15 39 22
+9 39 16 39 23
+10 39 17 39 24
+11 39 18 39 25
+12 39 19 39 26
+13 39 20 39 27
+14 39 21 39 28
+15 39 22 39 29
+16 39 23 39 30
+17 39 24 39 31
+18 39 25 39 32
+19 39 26 39 33
+20 39 27 39 34
+21 39 28 39 35

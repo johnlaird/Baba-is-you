@@ -1,0 +1,9 @@
+source _firstload.soar
+source baba-rules.soar
+source input.soar
+source output.soar
+source _escape-learning-off.soar
+source _escape-repeated-situation.soar
+source _escape-search-heuristic.soar
+source _escape-turn-phases.soar
+source _escape-world-from-io.soar

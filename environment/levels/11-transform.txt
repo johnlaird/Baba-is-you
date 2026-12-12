@@ -1,0 +1,12 @@
+# name: transform
+# teaches: Noun IS noun. There is no flag, so turn the rock into one.
+# par: 17
+# solution: urrrrrdrdldddllll
+BOT  IS   YOU  .    .    .    .    .
+.    .    .    .    .    .    .    .
+.    bot  .    .    .    ROCK IS   .
+.    .    .    .    .    .    .    .
+.    .    .    .    .    FLAG .    .
+.    .    .    .    .    .    .    .
+.    .    rock .    .    .    .    .
+FLAG IS   WIN  .    .    .    .    .

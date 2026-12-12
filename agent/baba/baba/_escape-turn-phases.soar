@@ -1,0 +1,34 @@
+# Gap: G-6
+# Shortcoming-Layer: agentgen
+# Entailed-Work: an internal-only (bookkeeping) operator in WorldSpec, compiled without ^action-handle so the library applies it internally on the top state as well as in look-ahead; or a library hook that marks an operator internal. Retires this file.
+#
+## _escape-turn-phases.soar -- BaBa: resolve and settle are steps of the agent's own model of one turn, not actions
+## (spec C-9, G-2, G-6). The compiler gives every task operator an ^action-handle, so on the top state the library
+## would write them to the output-link, and the environment has no such actions. These rules make them internal on
+## the top state:
+##   * the output map gets an entry for each, with no command, so no external application rule matches it;
+##   * while one of them is selected on the top state, the state is marked ^internal-actions true, so the generated
+##     *internal apply rules (the same ones look-ahead uses) apply it to the top-state world.
+
+## The output map: resolve and settle have an entry with no command (never written to the output-link).
+sp {baba*elaborate*environment-output-map*internal-operators
+   (state <s> ^superstate nil
+              ^problem-space.name baba
+              ^environment-output-map <m>)
+-->
+   (<m> ^action <resolve> <settle>)
+   (<resolve> ^action-handle resolve)
+   (<settle> ^action-handle settle)
+}
+
+## On the top state, resolve and settle are applied internally: the state is internal while the world's turn is in its
+## shift or settle phase, the phases in which only resolve or settle is proposed. The rule tests the world, not the
+## selected operator: a rule that tests the state's selected operator gets o-support, so ^internal-actions true would
+## outlive the phase and later moves would be applied both internally and on the output-link.
+sp {baba*elaborate*top-state*internal-actions*turn-phase
+   (state <s> ^superstate nil
+              ^problem-space.name baba
+              ^world.objects.turn.phase << shift settle >>)
+-->
+   (<s> ^internal-actions true)
+}

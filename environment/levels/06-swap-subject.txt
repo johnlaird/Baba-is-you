@@ -1,0 +1,12 @@
+# name: swap-subject
+# teaches: Swapping a noun. The flag is sealed in, so make something else WIN.
+# par: 8
+# solution: drrdduur
+BOT  IS   YOU  .    .    .    .    .    .
+.    .    .    .    .    .    wall wall wall
+.    bot  .    .    .    .    wall flag wall
+.    .    .    .    rock .    wall wall wall
+.    .    .    ROCK .    .    .    .    .
+.    .    .    .    .    .    .    .    .
+.    .    .    FLAG IS   WIN  .    .    .
+WALL IS   STOP .    .    .    .    .    .

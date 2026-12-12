@@ -1,0 +1,56 @@
+# Gap: G-9
+# Shortcoming-Layer: agentgen
+# Entailed-Work: a WorldSpec form for the task's estimate of the remaining cost (^estimated-remaining-cost on the world, World-Conventions cost options), compiled from a declared distance term over the world relations, as stepCost is compiled from the operator. Retires this file.
+#
+## _escape-search-heuristic.soar -- BaBa: the search is steered toward a WIN thing (spec A-9(b), SC-1).
+## With iterative deepening on cost (a move costs 1, resolve and settle 0), selection-world bounds each look-ahead
+## state by path cost + ^estimated-remaining-cost (IDA*). The estimate is the fewest steps from a YOU thing to a WIN
+## thing, ignoring walls: the grid distance |dx| + |dy| between their cells. When nothing is WIN the estimate is 1 (a
+## rule must still be made). The estimate ignores rules that a move can make, so it can overestimate (a move that
+## makes a nearer thing WIN): the agent then may not find the shortest solution, which the task does not require
+## (spec D-3).
+
+## The grid distance from each YOU thing to each WIN thing.
+sp {baba*elaborate*world*you-win-distance
+   (state <s> ^problem-space.name baba
+              ^world <w>)
+   (<w> ^anchored-world true
+        ^prop-of <py>
+        ^prop-of <pw>
+        ^at <ay>
+        ^at <aw>)
+   (<py> ^argument1 <you>
+         ^argument2.fixed.word you)
+   (<pw> ^argument1 <win>
+         ^argument2.fixed.word win)
+   (<ay> ^argument1 <you>
+         ^argument2 <cy>)
+   (<aw> ^argument1 <win>
+         ^argument2 <cw>)
+   (<cy> ^x <xy> ^y <yy>)
+   (<cw> ^x <xw> ^y <yw>)
+-->
+   (<w> ^you-win-distance (+ (abs (- <xy> <xw>)) (abs (- <yy> <yw>))))
+}
+
+## The estimate is the smallest of those distances.
+sp {baba*elaborate*world*estimated-remaining-cost
+   (state <s> ^problem-space.name baba
+              ^world <w>)
+   (<w> ^anchored-world true
+        ^you-win-distance <d>
+       -^you-win-distance < <d>)
+-->
+   (<w> ^estimated-remaining-cost <d>)
+}
+
+## Nothing is WIN (or nothing is YOU): at least one more move.
+sp {baba*elaborate*world*estimated-remaining-cost*no-pair
+   (state <s> ^problem-space.name baba
+              ^world <w>)
+   (<w> ^anchored-world true
+        ^prop-of
+       -^you-win-distance)
+-->
+   (<w> ^estimated-remaining-cost 1)
+}
