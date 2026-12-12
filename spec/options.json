@@ -18,7 +18,7 @@
   },
   "flag_notes": {
     "max-evaluation-depth": "max(12, longest par 17) + 1, per L16-045; the probe decides whether it stays",
-    "learning": "default chunk only (L5-021); one level per run, so chunks do not carry between levels unless saved"
+    "learning": "default chunk only (L5-021); one level per run, so chunks do not carry between levels unless saved. Stage 4: chunking turned off for now (G-8, agent/baba/baba/_escape-learning-off.soar): with it on, learned rules chose wrong moves on level 01"
   },
   "search_control": {
     "repeat_control": {"props": [["thing", "kind"], ["thing", "gone"], ["word", "gone"]], "rel": "at", "basis": "spec A-9(a), L14-068"},

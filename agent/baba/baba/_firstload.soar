@@ -1,0 +1,21 @@
+# Gap: G-7
+# Shortcoming-Layer: agentgen
+# Entailed-Work: agentgen emits a multi-attributes declaration for every world relation (and derived relation), sized from the world file, ahead of the compiled rules, so that Soar's condition reorderer does not take a relation attribute to be single-valued. Retires this file.
+#
+## _firstload.soar -- BaBa: how many values each relation attribute of a world has, declared before any rule is loaded.
+## Soar's reorderer takes an undeclared attribute to have one value, so in the push effect rules it joined every
+## ^pushcell, ^open and ^prop-of relation of a world with each other before binding any cell (a cross product of
+## about a million partial matches per world: 25 MB a rule with chains of 3, 5 MB with 2, and 150 ms a decision).
+## Declared, the reorderer starts from the YOU thing and walks the ^next chain from its cell.
+## The numbers are rough sizes for the largest level (16 x 16 cells at most, A-13); only their order matters.
+
+multi-attributes prop-of 30
+multi-attributes at 60
+multi-attributes next 400
+multi-attributes pushcell 120
+multi-attributes open 300
+multi-attributes stopper-at 60
+multi-attributes rule 20
+multi-attributes pattern 2000
+multi-attributes transforms 10
+multi-attributes mover-blocked 10

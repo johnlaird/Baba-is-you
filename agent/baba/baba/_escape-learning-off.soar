@@ -1,0 +1,9 @@
+# Gap: G-8
+# Shortcoming-Layer: competencies
+# Entailed-Work: find why chunks learned in BaBa's look-ahead transfer to states where they are wrong (likely the negated repeated-situation test over ancestor worlds, or derived relations over shared ^next/^pattern identifiers) and fix it in selection-world or in the compiled rules; then delete this file and learn again (spec option "learning": default chunk only).
+#
+## _escape-learning-off.soar -- BaBa: chunking is turned off.
+## With chunking on, level 01 is lost: after its first search the agent moves left and then up for 200 moves, chosen by
+## learned rules without search. With chunking off it wins level 01 with the shortest solution (right x4).
+
+chunk never

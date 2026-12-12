@@ -32,9 +32,14 @@
 * `python scripts/build.py` compiles 133 rules; `python scripts/check.py --skip-tests` passes, with the datamap
   (1239 undeclared references) tracked for stage 4.
 
-## Left for stage 4 (spec G-5, G-6)
+## Stage 4 (spec G-5 to G-8)
 
-The compiled `initialize-baba` operator builds level 01's world, and the repeated-situation control
-(A-9a) would be level-specific in the same way. The agent must instead build its world from `^io` on every
-level, and `resolve`/`settle` must not become output commands on the top state. Both go in attributed
-`_escape-*.soar` files, with `input.soar` and `output.soar`.
+- `agent/baba/baba/input.soar` copies `^io.input-link` onto `^percept`.
+- `_escape-world-from-io.soar` builds the world (cells, items, `at`, `next`, `pattern`) from `^percept` on every
+  level, in place of `initialize-baba` (G-5); `_escape-repeated-situation.soar` is the repeated-situation control
+  over any level's objects (A-9a).
+- `_escape-turn-phases.soar` runs `resolve` and `settle` internally on the top state (G-6); `output.soar` halts on
+  the gameover signal.
+- `_firstload.soar` declares how many values each relation has, so Soar orders the rule conditions well (G-7).
+- `_escape-learning-off.soar` turns chunking off (G-8).
+- `scripts/datamap_task.py` declares the task's working memory in `baba.vsa.json` through the Soar MCP server.

@@ -235,21 +235,25 @@ y -1
 objid 40
 category direction
 name up
+heading up
 opposite down
 
 objid 41
 category direction
 name down
+heading down
 opposite up
 
 objid 42
 category direction
 name left
+heading left
 opposite right
 
 objid 43
 category direction
 name right
+heading right
 opposite left
 
 objid 44

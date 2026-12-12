@@ -1,0 +1,57 @@
+# Gap: G-5
+# Shortcoming-Layer: agentgen
+# Entailed-Work: repeated-situation control (WorldSpec repeatControl, L14-068) compiled over the objects of the run-time world rather than those of design/init.world: a comparison that holds for any number of objects. Retires this file once G-5 is lifted.
+#
+## _escape-repeated-situation.soar -- BaBa: a look-ahead state that returns to a situation on its look-ahead path fails
+## (spec A-9a, L14-068). WorldSpec's repeatControl compiles one positive comparison per object of design/init.world
+## (level 01), which never matches another level's objects. These rules compare every item, whatever the level:
+## the situation is where each item is, and its kind, gone and dir, at the start of a turn (phase player).
+## The comparison is negated ("no item differs"), so unlike the generated rule a learned rule depends on
+## negated conditions over the ancestor worlds.
+
+## The ancestor worlds of an evaluation: the world at each choice point above it on the look-ahead path.
+sp {baba*elaborate*ancestor-world*parent
+   (state <s> ^name evaluate-operator
+              ^superstate.superstate.world <aw>)
+-->
+   (<s> ^ancestor-world <aw>)
+}
+
+sp {baba*elaborate*ancestor-world*inherited
+   (state <s> ^name evaluate-operator
+              ^superstate.superstate.ancestor-world <aw>)
+-->
+   (<s> ^ancestor-world <aw>)
+}
+
+## A look-ahead world, at the start of a turn, in which no item differs from an ancestor world: a repeated situation.
+## ^local-version: an operator has been applied to the world (it is not a copy still being made).
+sp {baba*elaborate*failure*repeated-situation
+   (state <s> ^name evaluate-operator
+              ^look-ahead-operator
+              ^ancestor-world <aw>
+              ^desireds <ds>
+              ^world <w>)
+   (<w> ^anchored-world true
+        ^local-version
+        ^objects.turn.phase player)
+   (<aw> ^objects.turn.phase player)
+  -{(<w> ^at <r>)
+    (<r> ^argument1.object-handle <h>
+         ^argument2.object-handle <ch>)
+   -{(<aw> ^at <ar>)
+     (<ar> ^argument1.object-handle <h>
+           ^argument2.object-handle <ch>)}}
+  -{(<w> ^objects.item <i>)
+    (<i> ^object-handle <h>
+         ^kind <kind>
+         ^gone <gone>
+         ^dir <dir>)
+   -{(<aw> ^objects.item <ai>)
+     (<ai> ^object-handle <h>
+           ^kind <kind>
+           ^gone <gone>
+           ^dir <dir>)}}
+-->
+   (<s> ^failure <ds>)
+}

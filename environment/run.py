@@ -36,7 +36,8 @@ from environment.connector import BabaConnector  # noqa: E402
 
 
 def run(level: str, agent: Path, max_moves: int | None, max_decisions: int,
-        srand: int, port: int = 0, show_state: bool = False, verbose: bool = False) -> dict:
+        srand: int, port: int = 0, show_state: bool = False, verbose: bool = False,
+        then: list[str] | None = None, before: list[str] | None = None) -> dict:
     adapter = BabaAdapter(variant=level)
     adapter.reset(seed=None)
     client = SoarClient(config=Config(
@@ -54,8 +55,13 @@ def run(level: str, agent: Path, max_moves: int | None, max_decisions: int,
     client.connect()
     try:
         client.execute_command(f"srand {srand}", False)
+        for cmd in before or []:   # Soar commands before the run, e.g. a watch level (debugging)
+            print(client.agent.ExecuteCommandLine(cmd))
         # Slack beyond the cap lets the agent see ^gameover and halt itself.
-        client.agent.RunSelf(max_decisions + 50)
+        # With --then, stop just short of the cap, before the harness ends the episode, to inspect the agent.
+        client.agent.RunSelf(max_decisions - 1 if then else max_decisions + 50)
+        for cmd in then or []:   # Soar commands to inspect the agent where the run stopped (debugging)
+            print(f"--- {cmd}\n" + client.agent.ExecuteCommandLine(cmd))
         # Read the counters before kill(), which re-initializes the connector.
         result = adapter.outcome()
         result.update(
@@ -86,9 +92,13 @@ def main(argv=None) -> int:
     ap.add_argument("--port", type=int, default=0, help="12121 for live MCP debugging")
     ap.add_argument("--show-state", action="store_true")
     ap.add_argument("--verbose", action="store_true")
+    ap.add_argument("--then", action="append", default=[], metavar="CMD",
+                    help="a Soar command to run where the run stopped, e.g. 'print --depth 2 s1' (repeatable)")
+    ap.add_argument("--before", action="append", default=[], metavar="CMD",
+                    help="a Soar command to run before the run starts, e.g. 'watch 4' (repeatable)")
     args = ap.parse_args(argv)
     result = run(args.level, args.agent, args.max_moves, args.max_decisions,
-                 args.srand, args.port, args.show_state, args.verbose)
+                 args.srand, args.port, args.show_state, args.verbose, args.then, args.before)
     for k, v in result.items():
         print(f"{k}: {v}")
     return 0 if not result["errors"] else 1

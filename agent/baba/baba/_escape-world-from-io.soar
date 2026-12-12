@@ -1,0 +1,519 @@
+# Gap: G-5
+# Shortcoming-Layer: agentgen
+# Entailed-Work: a WorldSpec world built from the input-link at run time (an initialize operator that maps ^io objects to world objects by a declared input mapping, and creates the static relations from declared geometry), so that one compiled agent plays every instance of a task. Retires this file and the generated initialize-baba.
+#
+## _escape-world-from-io.soar -- BaBa: build the internal world of whatever level the environment gives (spec G-5).
+## The generated initialize-baba builds the world of design/init.world (level 01). These rules reject it and build
+## the same structure from ^percept (input.soar) in three operators, so the rest of the generated rules run unchanged:
+##   baba-build-world  cells (one per square, handle 1000 + 100 y + x), items (handle = the environment's ^id),
+##                     directions, the turn object (phase building), the task object, and the phantom cells and
+##                     words of design/make_world.py (phantom AND, TEXT IS PUSH; spec A-12)
+##   baba-link-world   the relations at(item, cell), next(direction, from, to) and pattern(noun, and1, is, and2, complement)
+##   baba-start        ^name baba, the desireds, phase player
+## After that the top-state world is kept by the generated environment-effect rules and by resolve and settle (G-6):
+## it is never re-read from ^io, which is why a transformed thing needs no re-identification (A-7). The model was
+## checked against the engine turn by turn (design/check_model.py).
+## Word classes are static task knowledge (spec C-3): ^word-info, below.
+
+## The word classes (spec C-3): word, class, complement (noun or property), solid (STOP or PUSH).
+sp {baba*elaborate*word-info
+   (state <s> ^superstate nil)
+-->
+   (<s> ^word-info <wi>)
+   (<wi> ^entry <e-bot>
+         ^entry <e-wall>
+         ^entry <e-rock>
+         ^entry <e-flag>
+         ^entry <e-water>
+         ^entry <e-lava>
+         ^entry <e-skull>
+         ^entry <e-key>
+         ^entry <e-tile>
+         ^entry <e-gem>
+         ^entry <e-is>
+         ^entry <e-and>
+         ^entry <e-you>
+         ^entry <e-win>
+         ^entry <e-stop>
+         ^entry <e-push>
+         ^entry <e-defeat>
+         ^entry <e-sink>
+         ^entry <e-hot>
+         ^entry <e-melt>
+         ^entry <e-move>)
+   (<e-bot> ^word bot ^wclass noun ^complement yes ^solid no)
+   (<e-wall> ^word wall ^wclass noun ^complement yes ^solid no)
+   (<e-rock> ^word rock ^wclass noun ^complement yes ^solid no)
+   (<e-flag> ^word flag ^wclass noun ^complement yes ^solid no)
+   (<e-water> ^word water ^wclass noun ^complement yes ^solid no)
+   (<e-lava> ^word lava ^wclass noun ^complement yes ^solid no)
+   (<e-skull> ^word skull ^wclass noun ^complement yes ^solid no)
+   (<e-key> ^word key ^wclass noun ^complement yes ^solid no)
+   (<e-tile> ^word tile ^wclass noun ^complement yes ^solid no)
+   (<e-gem> ^word gem ^wclass noun ^complement yes ^solid no)
+   (<e-is> ^word is ^wclass is ^complement no ^solid no)
+   (<e-and> ^word and ^wclass and ^complement no ^solid no)
+   (<e-you> ^word you ^wclass property ^complement yes ^solid no)
+   (<e-win> ^word win ^wclass property ^complement yes ^solid no)
+   (<e-stop> ^word stop ^wclass property ^complement yes ^solid yes)
+   (<e-push> ^word push ^wclass property ^complement yes ^solid yes)
+   (<e-defeat> ^word defeat ^wclass property ^complement yes ^solid no)
+   (<e-sink> ^word sink ^wclass property ^complement yes ^solid no)
+   (<e-hot> ^word hot ^wclass property ^complement yes ^solid no)
+   (<e-melt> ^word melt ^wclass property ^complement yes ^solid no)
+   (<e-move> ^word move ^wclass property ^complement yes ^solid no)
+}
+
+## Integers 0 to 15 with their successors, for the grid geometry (every level is at most 9 x 9).
+sp {baba*elaborate*integers
+   (state <s> ^superstate nil)
+-->
+   (<s> ^int <i0> <i1> <i2> <i3> <i4> <i5> <i6> <i7> <i8> <i9> <i10> <i11> <i12> <i13> <i14> <i15>)
+   (<i0> ^value 0 ^succ <i1>)
+   (<i1> ^value 1 ^succ <i2>)
+   (<i2> ^value 2 ^succ <i3>)
+   (<i3> ^value 3 ^succ <i4>)
+   (<i4> ^value 4 ^succ <i5>)
+   (<i5> ^value 5 ^succ <i6>)
+   (<i6> ^value 6 ^succ <i7>)
+   (<i7> ^value 7 ^succ <i8>)
+   (<i8> ^value 8 ^succ <i9>)
+   (<i9> ^value 9 ^succ <i10>)
+   (<i10> ^value 10 ^succ <i11>)
+   (<i11> ^value 11 ^succ <i12>)
+   (<i12> ^value 12 ^succ <i13>)
+   (<i13> ^value 13 ^succ <i14>)
+   (<i14> ^value 14 ^succ <i15>)
+   (<i15> ^value 15)
+}
+
+## The generated initialize-baba builds level 01's world: never select it.
+sp {baba*reject*initialize-baba
+   (state <s> ^superstate nil
+              ^operator <o> +)
+   (<o> ^name initialize-baba)
+-->
+   (<s> ^operator <o> -)
+}
+
+## ---- baba-build-world ----
+sp {baba*propose*baba-build-world
+   (state <s> ^superstate nil
+              ^world <w>
+             -^name
+             -^world-built
+              ^percept <p>)
+   (<p> ^width
+        ^height)
+-->
+   (<s> ^operator <o> + >)
+   (<o> ^name baba-build-world
+        ^task-operator false)
+}
+
+## The fixed objects: directions, the turn, the task object, and the phantom cells and words with their relations.
+sp {baba*apply*baba-build-world*fixed-objects
+   (state <s> ^operator.name baba-build-world
+              ^world <w>)
+   (<w> ^objects <objs>)
+-->
+   (<s> ^world-built cells)
+   (<objs> ^direction <up> <down> <left> <right>
+           ^turn <turn>
+           ^task <task>
+           ^cell <void-noun> <void-is> <void-prop> <void-and>
+           ^item <ph-text> <ph-is> <ph-push> <ph-and>)
+   (<up> ^object-handle up ^anchored true ^type direction ^name up ^heading up ^opposite down ^static true)
+   (<down> ^object-handle down ^anchored true ^type direction ^name down ^heading down ^opposite up ^static true)
+   (<left> ^object-handle left ^anchored true ^type direction ^name left ^heading left ^opposite right ^static true)
+   (<right> ^object-handle right ^anchored true ^type direction ^name right ^heading right ^opposite left ^static true)
+   (<turn> ^object-handle turn ^anchored true ^type turn ^name turn ^phase building)
+   (<task> ^object-handle task ^anchored true ^type task)
+   (<void-noun> ^object-handle void-noun ^anchored true ^type cell ^name void-noun ^x -1 ^y -1 ^static true)
+   (<void-is> ^object-handle void-is ^anchored true ^type cell ^name void-is ^x -1 ^y -1 ^static true)
+   (<void-prop> ^object-handle void-prop ^anchored true ^type cell ^name void-prop ^x -1 ^y -1 ^static true)
+   (<void-and> ^object-handle void-and ^anchored true ^type cell ^name void-and ^x -1 ^y -1 ^static true)
+   (<ph-text> ^object-handle ph-text ^anchored true ^type item ^name ph-text ^kind text ^dir right ^gone no ^fixed <ph-text-fx>)
+   (<ph-text-fx> ^word text ^wclass noun ^complement yes ^solid no)
+   (<ph-is> ^object-handle ph-is ^anchored true ^type item ^name ph-is ^kind text ^dir right ^gone no ^fixed <ph-is-fx>)
+   (<ph-is-fx> ^word is ^wclass is ^complement no ^solid no)
+   (<ph-push> ^object-handle ph-push ^anchored true ^type item ^name ph-push ^kind text ^dir right ^gone no ^fixed <ph-push-fx>)
+   (<ph-push-fx> ^word push ^wclass property ^complement yes ^solid yes)
+   (<ph-and> ^object-handle ph-and ^anchored true ^type item ^name ph-and ^kind text ^dir right ^gone no ^fixed <ph-and-fx>)
+   (<ph-and-fx> ^word and ^wclass and ^complement no ^solid no)
+   (<w> ^at <r1> <r2> <r3> <r4>
+        ^pattern <r5>)
+   (<r1> ^argument1 <ph-text> ^argument2 <void-noun>)
+   (<r2> ^argument1 <ph-is> ^argument2 <void-is>)
+   (<r3> ^argument1 <ph-push> ^argument2 <void-prop>)
+   (<r4> ^argument1 <ph-and> ^argument2 <void-and>)
+   (<r5> ^argument1 <void-noun> ^argument2 <void-and> ^argument3 <void-is> ^argument4 <void-and> ^argument5 <void-prop>)
+}
+
+## One cell per grid square (spec C-1).
+sp {baba*apply*baba-build-world*cell
+   (state <s> ^operator.name baba-build-world
+              ^world.objects <objs>
+              ^percept <p>
+              ^int <ix> <iy>)
+   (<p> ^width <width>
+        ^height <height>)
+   (<ix> ^value { < <width> <x> })
+   (<iy> ^value { < <height> <y> })
+-->
+   (<objs> ^cell <c>)
+   (<c> ^object-handle (+ 1000 (* 100 <y>) <x>) ^anchored true ^type cell ^name (+ 1000 (* 100 <y>) <x>) ^x <x> ^y <y> ^static true)
+}
+
+## One item per word tile in the percept (spec C-2, A-11), with its word class.
+sp {baba*apply*baba-build-world*word-item
+   (state <s> ^operator.name baba-build-world
+              ^world.objects <objs>
+              ^percept.object <po>
+              ^word-info.entry <e>)
+   (<po> ^id <id>
+         ^kind <kind>
+         ^word <word>
+         ^dir <dir>)
+   (<e> ^word <word>
+        ^wclass <wclass>
+        ^complement <complement>
+        ^solid <solid>)
+-->
+   (<objs> ^item <i>)
+   (<i> ^object-handle <id> ^anchored true ^type item ^name <id> ^kind <kind> ^dir <dir> ^gone no ^fixed <fx>)
+   (<fx> ^word <word> ^wclass <wclass> ^complement <complement> ^solid <solid>)
+}
+
+## One item per thing in the percept (spec C-2, A-11).
+sp {baba*apply*baba-build-world*thing-item
+   (state <s> ^operator.name baba-build-world
+              ^world.objects <objs>
+              ^percept.object <po>)
+   (<po> ^id <id>
+         ^kind { <> text <kind> }
+         ^dir <dir>)
+-->
+   (<objs> ^item <i>)
+   (<i> ^object-handle <id> ^anchored true ^type item ^name <id> ^kind <kind> ^dir <dir> ^gone no ^fixed <fx>)
+   (<fx> ^word none ^wclass thing ^complement no ^solid no)
+}
+
+## ---- baba-link-world ----
+sp {baba*propose*baba-link-world
+   (state <s> ^superstate nil
+             -^name
+              ^world-built cells)
+-->
+   (<s> ^operator <o> + >)
+   (<o> ^name baba-link-world
+        ^task-operator false)
+}
+
+sp {baba*apply*baba-link-world*done
+   (state <s> ^operator.name baba-link-world)
+-->
+   (<s> ^world-built cells - linked)
+}
+
+## at(item, cell): where each item is (spec C-2).
+sp {baba*apply*baba-link-world*at
+   (state <s> ^operator.name baba-link-world
+              ^world <w>
+              ^percept.object <po>)
+   (<w> ^objects <objs>)
+   (<po> ^id <id>
+         ^x <x>
+         ^y <y>)
+   (<objs> ^item <i>
+           ^cell <c>)
+   (<i> ^object-handle <id>)
+   (<c> ^x <x>
+        ^y <y>
+        ^object-handle <> void-noun)
+-->
+   (<w> ^at <r>)
+   (<r> ^argument1 <i> ^argument2 <c>)
+}
+
+## next(right, from, to): the neighbouring cell in direction right (spec A-2).
+sp {baba*apply*baba-link-world*next*right
+   (state <s> ^operator.name baba-link-world
+              ^world <w>
+              ^int <i>)
+   (<w> ^objects <objs>)
+   (<objs> ^direction <d>
+           ^cell <from> <to>)
+   (<d> ^object-handle right)
+   (<i> ^value <v0>
+        ^succ.value <v1>)
+   (<from> ^x <v0>
+          ^y <o>)
+   (<to> ^x <v1>
+        ^y <o>)
+-->
+   (<w> ^next <r>)
+   (<r> ^argument1 <d> ^argument2 <from> ^argument3 <to>)
+}
+
+## next(left, from, to): the neighbouring cell in direction left (spec A-2).
+sp {baba*apply*baba-link-world*next*left
+   (state <s> ^operator.name baba-link-world
+              ^world <w>
+              ^int <i>)
+   (<w> ^objects <objs>)
+   (<objs> ^direction <d>
+           ^cell <from> <to>)
+   (<d> ^object-handle left)
+   (<i> ^value <v0>
+        ^succ.value <v1>)
+   (<to> ^x <v0>
+          ^y <o>)
+   (<from> ^x <v1>
+        ^y <o>)
+-->
+   (<w> ^next <r>)
+   (<r> ^argument1 <d> ^argument2 <from> ^argument3 <to>)
+}
+
+## next(down, from, to): the neighbouring cell in direction down (spec A-2).
+sp {baba*apply*baba-link-world*next*down
+   (state <s> ^operator.name baba-link-world
+              ^world <w>
+              ^int <i>)
+   (<w> ^objects <objs>)
+   (<objs> ^direction <d>
+           ^cell <from> <to>)
+   (<d> ^object-handle down)
+   (<i> ^value <v0>
+        ^succ.value <v1>)
+   (<from> ^y <v0>
+          ^x <o>)
+   (<to> ^y <v1>
+        ^x <o>)
+-->
+   (<w> ^next <r>)
+   (<r> ^argument1 <d> ^argument2 <from> ^argument3 <to>)
+}
+
+## next(up, from, to): the neighbouring cell in direction up (spec A-2).
+sp {baba*apply*baba-link-world*next*up
+   (state <s> ^operator.name baba-link-world
+              ^world <w>
+              ^int <i>)
+   (<w> ^objects <objs>)
+   (<objs> ^direction <d>
+           ^cell <from> <to>)
+   (<d> ^object-handle up)
+   (<i> ^value <v0>
+        ^succ.value <v1>)
+   (<to> ^y <v0>
+          ^x <o>)
+   (<from> ^y <v1>
+        ^x <o>)
+-->
+   (<w> ^next <r>)
+   (<r> ^argument1 <d> ^argument2 <from> ^argument3 <to>)
+}
+
+## pattern: sentence shape plain along a row (spec C-4, A-12).
+sp {baba*apply*baba-link-world*pattern*row*plain
+   (state <s> ^operator.name baba-link-world
+              ^world <w>
+              ^int <i0>)
+   (<w> ^objects <objs>)
+   (<objs> ^cell <c0> <c1> <c2> <va>)
+   (<va> ^object-handle void-and)
+   (<i0> ^value <v0> ^succ <i1>)
+   (<i1> ^value <v1> ^succ <i2>)
+   (<i2> ^value <v2>)
+   (<c0> ^x <v0> ^y <o>)
+   (<c1> ^x <v1> ^y <o>)
+   (<c2> ^x <v2> ^y <o>)
+-->
+   (<w> ^pattern <r>)
+   (<r> ^argument1 <c0> ^argument2 <va> ^argument3 <c1> ^argument4 <va> ^argument5 <c2>)
+}
+
+## pattern: sentence shape subject-and along a row (spec C-4, A-12).
+sp {baba*apply*baba-link-world*pattern*row*subject-and
+   (state <s> ^operator.name baba-link-world
+              ^world <w>
+              ^int <i0>)
+   (<w> ^objects <objs>)
+   (<objs> ^cell <c0> <c1> <c3> <c4> <va>)
+   (<va> ^object-handle void-and)
+   (<i0> ^value <v0> ^succ <i1>)
+   (<i1> ^value <v1> ^succ <i2>)
+   (<i2> ^value <v2> ^succ <i3>)
+   (<i3> ^value <v3> ^succ <i4>)
+   (<i4> ^value <v4>)
+   (<c0> ^x <v0> ^y <o>)
+   (<c1> ^x <v1> ^y <o>)
+   (<c3> ^x <v3> ^y <o>)
+   (<c4> ^x <v4> ^y <o>)
+-->
+   (<w> ^pattern <r>)
+   (<r> ^argument1 <c0> ^argument2 <c1> ^argument3 <c3> ^argument4 <va> ^argument5 <c4>)
+}
+
+## pattern: sentence shape complement-and along a row (spec C-4, A-12).
+sp {baba*apply*baba-link-world*pattern*row*complement-and
+   (state <s> ^operator.name baba-link-world
+              ^world <w>
+              ^int <i0>)
+   (<w> ^objects <objs>)
+   (<objs> ^cell <c0> <c1> <c3> <c4> <va>)
+   (<va> ^object-handle void-and)
+   (<i0> ^value <v0> ^succ <i1>)
+   (<i1> ^value <v1> ^succ <i2>)
+   (<i2> ^value <v2> ^succ <i3>)
+   (<i3> ^value <v3> ^succ <i4>)
+   (<i4> ^value <v4>)
+   (<c0> ^x <v0> ^y <o>)
+   (<c1> ^x <v1> ^y <o>)
+   (<c3> ^x <v3> ^y <o>)
+   (<c4> ^x <v4> ^y <o>)
+-->
+   (<w> ^pattern <r>)
+   (<r> ^argument1 <c0> ^argument2 <va> ^argument3 <c1> ^argument4 <c3> ^argument5 <c4>)
+}
+
+## pattern: sentence shape both-and along a row (spec C-4, A-12).
+sp {baba*apply*baba-link-world*pattern*row*both-and
+   (state <s> ^operator.name baba-link-world
+              ^world <w>
+              ^int <i0>)
+   (<w> ^objects <objs>)
+   (<objs> ^cell <c0> <c1> <c3> <c5> <c6>)
+   (<i0> ^value <v0> ^succ <i1>)
+   (<i1> ^value <v1> ^succ <i2>)
+   (<i2> ^value <v2> ^succ <i3>)
+   (<i3> ^value <v3> ^succ <i4>)
+   (<i4> ^value <v4> ^succ <i5>)
+   (<i5> ^value <v5> ^succ <i6>)
+   (<i6> ^value <v6>)
+   (<c0> ^x <v0> ^y <o>)
+   (<c1> ^x <v1> ^y <o>)
+   (<c3> ^x <v3> ^y <o>)
+   (<c5> ^x <v5> ^y <o>)
+   (<c6> ^x <v6> ^y <o>)
+-->
+   (<w> ^pattern <r>)
+   (<r> ^argument1 <c0> ^argument2 <c1> ^argument3 <c3> ^argument4 <c5> ^argument5 <c6>)
+}
+
+## pattern: sentence shape plain along a column (spec C-4, A-12).
+sp {baba*apply*baba-link-world*pattern*column*plain
+   (state <s> ^operator.name baba-link-world
+              ^world <w>
+              ^int <i0>)
+   (<w> ^objects <objs>)
+   (<objs> ^cell <c0> <c1> <c2> <va>)
+   (<va> ^object-handle void-and)
+   (<i0> ^value <v0> ^succ <i1>)
+   (<i1> ^value <v1> ^succ <i2>)
+   (<i2> ^value <v2>)
+   (<c0> ^y <v0> ^x <o>)
+   (<c1> ^y <v1> ^x <o>)
+   (<c2> ^y <v2> ^x <o>)
+-->
+   (<w> ^pattern <r>)
+   (<r> ^argument1 <c0> ^argument2 <va> ^argument3 <c1> ^argument4 <va> ^argument5 <c2>)
+}
+
+## pattern: sentence shape subject-and along a column (spec C-4, A-12).
+sp {baba*apply*baba-link-world*pattern*column*subject-and
+   (state <s> ^operator.name baba-link-world
+              ^world <w>
+              ^int <i0>)
+   (<w> ^objects <objs>)
+   (<objs> ^cell <c0> <c1> <c3> <c4> <va>)
+   (<va> ^object-handle void-and)
+   (<i0> ^value <v0> ^succ <i1>)
+   (<i1> ^value <v1> ^succ <i2>)
+   (<i2> ^value <v2> ^succ <i3>)
+   (<i3> ^value <v3> ^succ <i4>)
+   (<i4> ^value <v4>)
+   (<c0> ^y <v0> ^x <o>)
+   (<c1> ^y <v1> ^x <o>)
+   (<c3> ^y <v3> ^x <o>)
+   (<c4> ^y <v4> ^x <o>)
+-->
+   (<w> ^pattern <r>)
+   (<r> ^argument1 <c0> ^argument2 <c1> ^argument3 <c3> ^argument4 <va> ^argument5 <c4>)
+}
+
+## pattern: sentence shape complement-and along a column (spec C-4, A-12).
+sp {baba*apply*baba-link-world*pattern*column*complement-and
+   (state <s> ^operator.name baba-link-world
+              ^world <w>
+              ^int <i0>)
+   (<w> ^objects <objs>)
+   (<objs> ^cell <c0> <c1> <c3> <c4> <va>)
+   (<va> ^object-handle void-and)
+   (<i0> ^value <v0> ^succ <i1>)
+   (<i1> ^value <v1> ^succ <i2>)
+   (<i2> ^value <v2> ^succ <i3>)
+   (<i3> ^value <v3> ^succ <i4>)
+   (<i4> ^value <v4>)
+   (<c0> ^y <v0> ^x <o>)
+   (<c1> ^y <v1> ^x <o>)
+   (<c3> ^y <v3> ^x <o>)
+   (<c4> ^y <v4> ^x <o>)
+-->
+   (<w> ^pattern <r>)
+   (<r> ^argument1 <c0> ^argument2 <va> ^argument3 <c1> ^argument4 <c3> ^argument5 <c4>)
+}
+
+## pattern: sentence shape both-and along a column (spec C-4, A-12).
+sp {baba*apply*baba-link-world*pattern*column*both-and
+   (state <s> ^operator.name baba-link-world
+              ^world <w>
+              ^int <i0>)
+   (<w> ^objects <objs>)
+   (<objs> ^cell <c0> <c1> <c3> <c5> <c6>)
+   (<i0> ^value <v0> ^succ <i1>)
+   (<i1> ^value <v1> ^succ <i2>)
+   (<i2> ^value <v2> ^succ <i3>)
+   (<i3> ^value <v3> ^succ <i4>)
+   (<i4> ^value <v4> ^succ <i5>)
+   (<i5> ^value <v5> ^succ <i6>)
+   (<i6> ^value <v6>)
+   (<c0> ^y <v0> ^x <o>)
+   (<c1> ^y <v1> ^x <o>)
+   (<c3> ^y <v3> ^x <o>)
+   (<c5> ^y <v5> ^x <o>)
+   (<c6> ^y <v6> ^x <o>)
+-->
+   (<w> ^pattern <r>)
+   (<r> ^argument1 <c0> ^argument2 <c1> ^argument3 <c3> ^argument4 <c5> ^argument5 <c6>)
+}
+
+## ---- baba-start ----
+sp {baba*propose*baba-start
+   (state <s> ^superstate nil
+             -^name
+              ^world-built linked)
+-->
+   (<s> ^operator <o> + >)
+   (<o> ^name baba-start
+        ^task-operator false)
+}
+
+## The task begins: its name, the goal desired (as initialize-baba writes it), and phase player.
+sp {baba*apply*baba-start
+   (state <s> ^operator.name baba-start
+              ^world.objects.turn <turn>)
+   (<turn> ^phase building)
+-->
+   (<s> ^name baba
+        ^desireds <ds>)
+   (<ds> ^desired-count 1
+         ^desired <d1>)
+   (<d1> ^object <d1-o>)
+   (<d1-o> ^object-handle task
+           ^goal-met true)
+   (<turn> ^phase building - player)
+   (log 1 (crlf) |Initialize baba from the input-link.|)
+}

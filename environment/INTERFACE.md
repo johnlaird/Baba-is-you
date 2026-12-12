@@ -207,3 +207,14 @@ Checked against pattern version 2.5 on 2026-12-11.
 | C-26 survey | conforms | §1 |
 | C-27 acceptance vs rules | conforms | §1 S-6 |
 | C-28 contract matches code | conforms | `test_contract_attributes_match_interface_md` |
+
+## 6. Human play and recordings
+
+`python environment/play.py` plays any level at the keyboard on the same engine the agent uses (arrows or
+w a s d to move, space to wait, z to undo, r to restart, q to quit; `--line` for consoles without single-key
+input). Each game is recorded to `recordings/<level>--<player>--<time>.jsonl` (format `baba-play/1`, described
+in the script's header): the level text, then one line per move with the action, the `^command` action the agent
+would send for it (`wait` is `idle`), the thinking time, the engine's events, the rules before and after, and a
+full snapshot of the state; the last line gives the result and the solution as u/d/l/r/w letters with undone
+moves removed. `python environment/play.py --replay <file>` shows a recording move by move, and `--check`
+re-runs it against the engine and reports any difference.

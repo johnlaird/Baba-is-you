@@ -4,7 +4,7 @@
 from worldspec_py import *
 
 DIRS = ('up', 'down', 'left', 'right')
-K = 3   # longest push chain modelled (A-5, G-1)
+K = 2   # longest push chain modelled (A-5, G-1); 3 made the match cost of the effect rules explode (stage 4)
 
 
 def s(x): return val(sym(x))
@@ -95,8 +95,9 @@ TASK = task(
     dict(name='mover-blocked', vars=['m', 'dd'], stmts=[10], defn=MOVER + [
         obj('dd', 'direction'), has('dd', 'heading', 'eq', prop('m', 'dir')), at('m', 'a'),
         none(rel('next', V('dd'), V('a'), V('b')), rel('open', V('b')))]),
-    # S14, C-12: nothing is YOU
-    dict(name='lost', vars=['t'], stmts=[14], defn=TURN('player') + [none(rel('prop-of', V('o'), V('wq')), word('wq', 'you'))])],
+    # S14, C-12: nothing is YOU. The positive prop-of test (word tiles always have PUSH, so some prop-of always holds)
+    # keeps lost from holding in the elaboration waves before prop-of is derived (A-14)
+    dict(name='lost', vars=['t'], stmts=[14], defn=TURN('player') + [rel('prop-of', V('o2'), V('w2')), none(rel('prop-of', V('o'), V('wq')), word('wq', 'you'))])],
   ops=[move_op(d) for d in DIRS] + [
     dict(name='idle', params=[], stmts=[8], pre=TURN('player'), bind=[obj('t', 'turn')],
          effects=[e_update('t', 'phase', s('shift'))], report=[text('idle (wait)')]),
@@ -111,20 +112,20 @@ TASK = task(
                   e_each([rel('mover-blocked', V('m'), V('dd')), obj('ee', 'direction'), has('ee', 'heading', 'eq', prop('dd', 'opposite')),
                           at('m', 'a'), rel('next', V('ee'), V('a'), V('b')), rel('open', V('b'))],
                          e_change('at', [V('m'), V('a')], 2, V('b'))),
-                  e_each([rel('mover-blocked', V('m'), V('dd'))], e_update('m', 'dir', prop('dd', 'opposite'))),
-                  e_each([rel('transforms', V('o'), V('wm'))], e_update('o', 'kind', prop('wm', 'word')))],
+                  e_each([rel('mover-blocked', V('m'), V('dd')), obj('m', 'item')], e_update('m', 'dir', prop('dd', 'opposite'))),
+                  e_each([rel('transforms', V('o'), V('wm')), obj('o', 'item')], e_update('o', 'kind', prop('wm', 'word')))],
          report=[text('(turn resolves)')]),
     # S12 (C-9, C-10): destruction, as a gone flag
     dict(name='settle', params=[], stmts=[12], monotonic=True,
          pre=TURN('settle'), bind=[obj('t', 'turn')],
          effects=[e_update('t', 'phase', s('player')),
-                  e_each(is_('k', 'wk', 'sink') + [at('k', 'a'), at('x', 'a'), distinct('k', 'x'), obj('x', 'item'), live('x')],
+                  e_each(is_('k', 'wk', 'sink') + [obj('k', 'item'), at('k', 'a'), at('x', 'a'), distinct('k', 'x'), obj('x', 'item'), live('x')],
                          e_update('x', 'gone', s('yes'))),
-                  e_each(is_('k', 'wk', 'sink') + [at('k', 'a'), at('x', 'a'), distinct('k', 'x'), obj('x', 'item'), live('x')],
+                  e_each(is_('k', 'wk', 'sink') + [obj('k', 'item'), at('k', 'a'), at('x', 'a'), distinct('k', 'x'), obj('x', 'item'), live('x')],
                          e_update('k', 'gone', s('yes'))),
-                  e_each(is_('u', 'wu', 'you') + [at('u', 'a'), at('k', 'a')] + is_('k', 'wk', 'defeat'),
+                  e_each(is_('u', 'wu', 'you') + [obj('u', 'item'), at('u', 'a'), at('k', 'a')] + is_('k', 'wk', 'defeat'),
                          e_update('u', 'gone', s('yes'))),
-                  e_each(is_('m', 'wm', 'melt') + [at('m', 'a'), at('h', 'a')] + is_('h', 'wh', 'hot'),
+                  e_each(is_('m', 'wm', 'melt') + [obj('m', 'item'), at('m', 'a'), at('h', 'a')] + is_('h', 'wh', 'hot'),
                          e_update('m', 'gone', s('yes')))],
          report=[text('(objects destroyed)')])],
   goal=ex(*(TURN('player') + is_('y', 'wy', 'you') + [at('y', 'c')] + is_('z', 'wz', 'win') + [at('z', 'c')])), goalStmts=[13, 15],
@@ -137,11 +138,12 @@ TASK = task(
     dict(id='A-2', kind='intent', stmts=[1], text='One cell object per grid square, with the static relation next(direction, from, to) between neighbours; the grid edge is the absence of next.'),
     dict(id='A-3', kind='intent', stmts=[9], text='One YOU thing at the start. Several YOU things pushing one another are not modelled exactly (G-4).'),
     dict(id='A-4', kind='intent', stmts=[4], text='Sentences with at most one AND on each side. The noun after a subject AND and the complement before a complement AND are not checked (over-reads a malformed sentence).'),
-    dict(id='A-5', kind='intent', stmts=[9], text='Push chains of at most 3 pushable cells (G-1).'),
+    dict(id='A-5', kind='intent', stmts=[9], text='Push chains of at most 2 pushable cells (G-1); every level needs at most 2. With 3, the effect rules of the longest chain held 25 MB of partial matches each.'),
     dict(id='A-6', kind='intent', stmts=[9, 10, 11, 12], text='A turn is three operators: the player step (or wait), resolve (MOVE things, then transformations), settle (destruction); the task object turn carries the phase (G-2). MOVE things push nothing in this model.'),
     dict(id='A-7', kind='intent', stmts=[7, 12], text='No object is created or deleted: a destroyed object gets gone yes, and a transformed thing changes its kind in place (G-3).'),
     dict(id='A-8', kind='intent', stmts=[14], text='Undo and restart are not task operators.'),
     dict(id='A-10', kind='intent', stmts=[15], text='Any win (D-3).'),
     dict(id='A-11', kind='intent', stmts=[2, 3, 6], text='Things and word tiles are one type, item, with kind (the noun, or text for a word tile), word, wclass, complement, solid, dir and gone. Pushed objects keep their facing.'),
     dict(id='A-13', kind='intent', stmts=[8], text='Wait is the operator idle, since wait is a reserved operator name (W-NAM-006); the environment takes idle as wait.'),
+    dict(id='A-14', kind='intent', stmts=[14], text='Soar derives relations in elaboration waves, so a negated test of a derived relation can hold for a wave before the relation is derived. The losing condition tests positively that prop-of has been derived (some prop-of always holds: TEXT IS PUSH) before it tests that nothing is YOU.'),
     dict(id='A-12', kind='intent', stmts=[4, 6], text='The static relation pattern(noun, and1, is, and2, complement) lists the cells of every sentence shape along a row or column. Phantom cells, which no move reaches, hold a phantom AND for the slots of a sentence without AND, and the phantom sentence TEXT IS PUSH (S6).')])

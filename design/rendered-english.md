@@ -25,7 +25,7 @@ A-1: Tier 1 vocabulary only.
 A-2: One cell object per grid square, with the static relation next(direction, from, to) between neighbours; the grid edge is the absence of next.
 A-3: One YOU thing at the start. Several YOU things pushing one another are not modelled exactly (G-4).
 A-4: Sentences with at most one AND on each side. The noun after a subject AND and the complement before a complement AND are not checked (over-reads a malformed sentence).
-A-5: Push chains of at most 3 pushable cells (G-1).
+A-5: Push chains of at most 2 pushable cells (G-1); every level needs at most 2. With 3, the effect rules of the longest chain held 25 MB of partial matches each.
 A-6: A turn is three operators: the player step (or wait), resolve (MOVE things, then transformations), settle (destruction); the task object turn carries the phase (G-2). MOVE things push nothing in this model.
 A-7: No object is created or deleted: a destroyed object gets gone yes, and a transformed thing changes its kind in place (G-3).
 A-8: Undo and restart are not task operators.

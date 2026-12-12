@@ -1,0 +1,78 @@
+## input.soar -- BaBa: the ^io.input-link view copied onto the top state (World-Conventions L3-092, IO-019).
+## The environment's contract is environment/INTERFACE.md, section 2.1. Every other task rule tests ^percept,
+## never the input-link. Constants are copied as they are; each input object gets a fresh identifier.
+## ^object ^property and ^rule are not copied: the task derives both itself (spec section 4).
+##
+## state <s> ^percept <p>
+##    <p> ^level ^width ^height             from ^game (written once per episode)
+##        ^turn ^status ^gameover           from ^observation and ^gameover
+##        ^object <po>                      one per ^observation ^object
+##           <po> ^id ^kind ^word ^x ^y ^dir
+
+## The percept: the static facts of the level.
+sp {baba*elaborate*percept
+   (state <s> ^superstate nil
+              ^io.input-link.game <g>)
+   (<g> ^name baba
+        ^level <level>
+        ^width <width>
+        ^height <height>)
+-->
+   (<s> ^percept <p>)
+   (<p> ^level <level>
+        ^width <width>
+        ^height <height>)
+}
+
+## The percept: the world turn and status the environment reports.
+sp {baba*elaborate*percept*observation
+   (state <s> ^superstate nil
+              ^percept <p>
+              ^io.input-link.observation <obs>)
+   (<obs> ^turn <turn>
+          ^status <status>)
+-->
+   (<p> ^turn <turn>
+        ^status <status>)
+}
+
+## The percept: the environment's end-of-episode signal (IO-022).
+sp {baba*elaborate*percept*gameover
+   (state <s> ^superstate nil
+              ^percept <p>
+              ^io.input-link.gameover <gameover>)
+-->
+   (<p> ^gameover <gameover>)
+}
+
+## The percept: one object, with a fresh identifier (IO-019).
+sp {baba*elaborate*percept*object
+   (state <s> ^superstate nil
+              ^percept <p>
+              ^io.input-link.observation.object <o>)
+   (<o> ^id <id>
+        ^kind <kind>
+        ^x <x>
+        ^y <y>
+        ^dir <dir>)
+-->
+   (<p> ^object <po>)
+   (<po> ^id <id>
+         ^kind <kind>
+         ^x <x>
+         ^y <y>
+         ^dir <dir>)
+}
+
+## The percept: the word a text object spells (text objects only).
+sp {baba*elaborate*percept*object*word
+   (state <s> ^superstate nil
+              ^percept <p>
+              ^io.input-link.observation.object <o>)
+   (<p> ^object <po>)
+   (<o> ^id <id>
+        ^word <word>)
+   (<po> ^id <id>)
+-->
+   (<po> ^word <word>)
+}
