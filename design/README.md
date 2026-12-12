@@ -42,4 +42,8 @@
   the gameover signal.
 - `_firstload.soar` declares how many values each relation has, so Soar orders the rule conditions well (G-7).
 - `_escape-learning-off.soar` turns chunking off (G-8).
+- Search: a move costs 1 and `resolve`/`settle` cost 0, with iterative deepening on cost (`cost-metric unit`,
+  `iterative-step cost`, `cost-quantum 1`), so a turn is one search step; `_escape-search-heuristic.soar` adds the
+  distance from a YOU thing to the nearest WIN thing as the estimate of the remaining cost (G-9), which makes the
+  search IDA*.
 - `scripts/datamap_task.py` declares the task's working memory in `baba.vsa.json` through the Soar MCP server.

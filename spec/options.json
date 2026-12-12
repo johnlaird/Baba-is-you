@@ -11,18 +11,20 @@
     "Q7": {"answer": "no monotone progress measure: rule-making moves go away from the WIN object", "basis": "levels 04, 06, 11", "kind": "assumption"}
   },
   "flags": {
-    "iterative-step": "operator",
-    "cost-metric": "none",
+    "iterative-step": "cost",
+    "cost-metric": "unit",
+    "cost-quantum": 1,
     "optimize": false,
-    "max-evaluation-depth": 18
+    "max-evaluation-depth": 20
   },
   "flag_notes": {
-    "max-evaluation-depth": "max(12, longest par 17) + 1, per L16-045; the probe decides whether it stays",
-    "learning": "default chunk only (L5-021); one level per run, so chunks do not carry between levels unless saved. Stage 4: chunking turned off for now (G-8, agent/baba/baba/_escape-learning-off.soar): with it on, learned rules chose wrong moves on level 01"
+    "iterative-step": "levels pass (12 Dec 2026): cost, with step cost 1 for a move and 0 for resolve and settle, so a turn is one search step; with operator each turn used 3 depth; tie-impasse with cost-metric none made selection-world continue at random. cost-quantum 1 raises the cap one move at a time. Estimate of the remaining cost: G-9",
+    "max-evaluation-depth": "with iterative-step cost it bounds the number of cap increases: 20 covers the longest par (17) above the first estimate",
+    "learning": "default chunk only (L5-021); one level per run, so chunks do not carry between levels unless saved. Stage 4: chunking turned off for now (G-8, agent/baba/baba/_escape-learning-off.soar): building chunks stalls for minutes on level 03"
   },
   "search_control": {
     "repeat_control": {"props": [["thing", "kind"], ["thing", "gone"], ["word", "gone"]], "rel": "at", "basis": "spec A-9(a), L14-068"},
-    "evaluate_first": {"item": "SC-1", "text": "moves that bring a YOU object closer to a WIN object", "basis": "spec A-9(b), L15-026; suspended in library v2.47"}
+    "evaluate_first": {"item": "SC-1", "text": "moves that bring a YOU object closer to a WIN object", "basis": "spec A-9(b), L15-026; suspended in library v2.47; done instead as the estimate of the remaining cost (G-9)"}
   },
   "probes": {"P6": "not run: needs the stage 3 agent"},
   "measured": {}

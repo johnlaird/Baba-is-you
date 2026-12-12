@@ -610,12 +610,12 @@ sp {baba*elaborate*problem-space*mea-substate
    (<p> ^name baba ^dont-copy-object-attribute goal-met ^desired-property-achieved goal-met ^desired-property-unachieved goal-met)
 }
 
-## Elaborate flags: adds ^flag-override, ^iterative-step, ^max-evaluation-depth, ^mea-operator-selection.
+## Elaborate flags: adds ^cost-metric, ^cost-quantum, ^flag-override, ^iterative-step.
 sp {baba*elaborate*flags
    (state <s> ^superstate nil ^name baba)
 -->
    (<s> ^flag-override <f>)
-   (<f> ^mea-operator-selection true ^iterative-step operator ^max-evaluation-depth 18)
+   (<f> ^mea-operator-selection true ^cost-metric unit ^iterative-step cost ^cost-quantum 1 ^max-evaluation-depth 20)
 }
 
 ## Operator up (statements 8, 9).
@@ -630,7 +630,7 @@ sp {baba*propose*up
    (<ds> ^unachieved-desireds true)
 -->
    (<s> ^operator <op> +)
-   (<op> ^name up ^task-operator true ^action-handle up  ^argument-count 0 ^pre-conditions-satisfied true)
+   (<op> ^name up ^task-operator true ^action-handle up  ^argument-count 0 ^step-cost 1 ^pre-conditions-satisfied true)
 }
 
 ## Effect of up (look-ahead).
@@ -1022,7 +1022,7 @@ sp {baba*propose*down
    (<ds> ^unachieved-desireds true)
 -->
    (<s> ^operator <op> +)
-   (<op> ^name down ^task-operator true ^action-handle down  ^argument-count 0 ^pre-conditions-satisfied true)
+   (<op> ^name down ^task-operator true ^action-handle down  ^argument-count 0 ^step-cost 1 ^pre-conditions-satisfied true)
 }
 
 ## Effect of down (look-ahead).
@@ -1414,7 +1414,7 @@ sp {baba*propose*left
    (<ds> ^unachieved-desireds true)
 -->
    (<s> ^operator <op> +)
-   (<op> ^name left ^task-operator true ^action-handle left  ^argument-count 0 ^pre-conditions-satisfied true)
+   (<op> ^name left ^task-operator true ^action-handle left  ^argument-count 0 ^step-cost 1 ^pre-conditions-satisfied true)
 }
 
 ## Effect of left (look-ahead).
@@ -1806,7 +1806,7 @@ sp {baba*propose*right
    (<ds> ^unachieved-desireds true)
 -->
    (<s> ^operator <op> +)
-   (<op> ^name right ^task-operator true ^action-handle right  ^argument-count 0 ^pre-conditions-satisfied true)
+   (<op> ^name right ^task-operator true ^action-handle right  ^argument-count 0 ^step-cost 1 ^pre-conditions-satisfied true)
 }
 
 ## Effect of right (look-ahead).
@@ -2195,7 +2195,7 @@ sp {baba*propose*idle
    (<ds> ^unachieved-desireds true)
 -->
    (<s> ^operator <op> +)
-   (<op> ^name idle ^task-operator true ^action-handle idle  ^argument-count 0 ^pre-conditions-satisfied true)
+   (<op> ^name idle ^task-operator true ^action-handle idle  ^argument-count 0 ^step-cost 1 ^pre-conditions-satisfied true)
 }
 
 ## Effect of idle (look-ahead).
@@ -2232,7 +2232,7 @@ sp {baba*propose*resolve
    (<ds> ^unachieved-desireds true)
 -->
    (<s> ^operator <op> +)
-   (<op> ^name resolve ^task-operator true ^monotonic true ^action-handle resolve  ^argument-count 0 ^pre-conditions-satisfied true)
+   (<op> ^name resolve ^task-operator true ^monotonic true ^action-handle resolve  ^argument-count 0 ^step-cost 0 ^pre-conditions-satisfied true)
 }
 
 ## Effect of resolve (look-ahead).
@@ -2419,7 +2419,7 @@ sp {baba*propose*settle
    (<ds> ^unachieved-desireds true)
 -->
    (<s> ^operator <op> +)
-   (<op> ^name settle ^task-operator true ^monotonic true ^action-handle settle  ^argument-count 0 ^pre-conditions-satisfied true)
+   (<op> ^name settle ^task-operator true ^monotonic true ^action-handle settle  ^argument-count 0 ^step-cost 0 ^pre-conditions-satisfied true)
 }
 
 ## Effect of settle (look-ahead).

@@ -133,6 +133,8 @@ def main() -> int:
     # the world: object types under ^objects (each an object vertex), and the relations with their arguments
     world = top["world"]
     objects = m.children(world)["objects"]
+    # the search estimate (G-9, _escape-search-heuristic.soar)
+    added += m.ensure_tree(world, [("you-win-distance", I, None, []), ("estimated-remaining-cost", I, None, [])])
     obj_vertex, new = m.ensure(objects, "item", ID)
     added += new + m.ensure_tree(obj_vertex, OBJECT_PROPS)
     for t in ("cell", "direction", "turn", "task"):

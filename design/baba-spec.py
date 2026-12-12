@@ -37,7 +37,7 @@ def push_effects(d):
 
 
 def move_op(d):
-    return dict(name=d, params=[], stmts=[8, 9],
+    return dict(name=d, params=[], stmts=[8, 9], stepCost=val(num(1)),
                 pre=TURN('player') + is_('y', 'wy', 'you'), bind=[obj('t', 'turn')],
                 effects=[e_update('t', 'phase', s('shift'))] + push_effects(d),
                 report=[text(d)])
@@ -99,11 +99,11 @@ TASK = task(
     # keeps lost from holding in the elaboration waves before prop-of is derived (A-14)
     dict(name='lost', vars=['t'], stmts=[14], defn=TURN('player') + [rel('prop-of', V('o2'), V('w2')), none(rel('prop-of', V('o'), V('wq')), word('wq', 'you'))])],
   ops=[move_op(d) for d in DIRS] + [
-    dict(name='idle', params=[], stmts=[8], pre=TURN('player'), bind=[obj('t', 'turn')],
+    dict(name='idle', params=[], stmts=[8], stepCost=val(num(1)), pre=TURN('player'), bind=[obj('t', 'turn')],
          effects=[e_update('t', 'phase', s('shift'))], report=[text('idle (wait)')]),
     # S10, S11 (C-9): MOVE things step (and bounce once), and transformations happen; one operator, since in this
     # model a MOVE step moves no word tile, so the rules it reads are the rules after the player's step (A-6)
-    dict(name='resolve', params=[], stmts=[10, 11], monotonic=True,
+    dict(name='resolve', params=[], stmts=[10, 11], monotonic=True, stepCost=val(num(0)),
          pre=TURN('shift'), bind=[obj('t', 'turn')],
          effects=[e_update('t', 'phase', s('settle')),
                   e_each(MOVER + [obj('dd', 'direction'), has('dd', 'heading', 'eq', prop('m', 'dir')), at('m', 'a'),
@@ -116,7 +116,7 @@ TASK = task(
                   e_each([rel('transforms', V('o'), V('wm')), obj('o', 'item')], e_update('o', 'kind', prop('wm', 'word')))],
          report=[text('(turn resolves)')]),
     # S12 (C-9, C-10): destruction, as a gone flag
-    dict(name='settle', params=[], stmts=[12], monotonic=True,
+    dict(name='settle', params=[], stmts=[12], monotonic=True, stepCost=val(num(0)),
          pre=TURN('settle'), bind=[obj('t', 'turn')],
          effects=[e_update('t', 'phase', s('player')),
                   e_each(is_('k', 'wk', 'sink') + [obj('k', 'item'), at('k', 'a'), at('x', 'a'), distinct('k', 'x'), obj('x', 'item'), live('x')],
@@ -132,7 +132,8 @@ TASK = task(
   failures=[dict(name='no-you', stmts=[14], cond=ex(rel('lost', V('t'))))],
   output={'command': 'command', 'nameAttribute': 'action', 'arguments': [], 'done': ['complete', 'failed', 'error'],
           'success': ['complete'], 'error': ['failed', 'error'], 'applied': 'complete'},
-  flags=[('iterative-step', 'operator'), ('max-evaluation-depth', '18')],
+  # A turn costs 1 (the move); resolve and settle cost 0, so iterative deepening on cost counts a turn as one step
+  flags=[('cost-metric', 'unit'), ('iterative-step', 'cost'), ('cost-quantum', '1'), ('max-evaluation-depth', '20')],
   assumptions=[
     dict(id='A-1', kind='intent', stmts=[2, 3], text='Tier 1 vocabulary only.'),
     dict(id='A-2', kind='intent', stmts=[1], text='One cell object per grid square, with the static relation next(direction, from, to) between neighbours; the grid edge is the absence of next.'),

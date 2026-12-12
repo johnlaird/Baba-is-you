@@ -147,7 +147,8 @@ def baba : Task where
          .rel "at" [.var "p2", .var "a2"],
          .rel "prop-of" [.var "p2", .var "wp2"],
          .has "wp2" "word" .eq (.val (.sym "push"))] (.change "at" [.var "p2", .var "a2"] 2 (.var "a3"))]
-      report := [.text "up"] },
+      report := [.text "up"]
+      stepCost := some (.val (.int 1)) },
     { name := "down", params := [], stmts := [8, 9]
       pre := [.obj "t" (some "turn"),
        .has "t" "phase" .eq (.val (.sym "player")),
@@ -204,7 +205,8 @@ def baba : Task where
          .rel "at" [.var "p2", .var "a2"],
          .rel "prop-of" [.var "p2", .var "wp2"],
          .has "wp2" "word" .eq (.val (.sym "push"))] (.change "at" [.var "p2", .var "a2"] 2 (.var "a3"))]
-      report := [.text "down"] },
+      report := [.text "down"]
+      stepCost := some (.val (.int 1)) },
     { name := "left", params := [], stmts := [8, 9]
       pre := [.obj "t" (some "turn"),
        .has "t" "phase" .eq (.val (.sym "player")),
@@ -261,7 +263,8 @@ def baba : Task where
          .rel "at" [.var "p2", .var "a2"],
          .rel "prop-of" [.var "p2", .var "wp2"],
          .has "wp2" "word" .eq (.val (.sym "push"))] (.change "at" [.var "p2", .var "a2"] 2 (.var "a3"))]
-      report := [.text "left"] },
+      report := [.text "left"]
+      stepCost := some (.val (.int 1)) },
     { name := "right", params := [], stmts := [8, 9]
       pre := [.obj "t" (some "turn"),
        .has "t" "phase" .eq (.val (.sym "player")),
@@ -318,13 +321,15 @@ def baba : Task where
          .rel "at" [.var "p2", .var "a2"],
          .rel "prop-of" [.var "p2", .var "wp2"],
          .has "wp2" "word" .eq (.val (.sym "push"))] (.change "at" [.var "p2", .var "a2"] 2 (.var "a3"))]
-      report := [.text "right"] },
+      report := [.text "right"]
+      stepCost := some (.val (.int 1)) },
     { name := "idle", params := [], stmts := [8]
       pre := [.obj "t" (some "turn"),
        .has "t" "phase" .eq (.val (.sym "player"))]
       bind := [.obj "t" (some "turn")]
       effects := [.update "t" "phase" (.val (.sym "shift"))]
-      report := [.text "idle (wait)"] },
+      report := [.text "idle (wait)"]
+      stepCost := some (.val (.int 1)) },
     { name := "resolve", params := [], stmts := [10, 11]
       pre := [.obj "t" (some "turn"),
        .has "t" "phase" .eq (.val (.sym "shift"))]
@@ -344,6 +349,7 @@ def baba : Task where
          .obj "m" (some "item")] (.update "m" "dir" (.prop "dd" "opposite")), .each [.rel "transforms" [.var "o", .var "wm"],
          .obj "o" (some "item")] (.update "o" "kind" (.prop "wm" "word"))]
       report := [.text "(turn resolves)"]
+      stepCost := some (.val (.int 0))
       monotonic := true },
     { name := "settle", params := [], stmts := [12]
       pre := [.obj "t" (some "turn"),
@@ -377,6 +383,7 @@ def baba : Task where
          .rel "prop-of" [.var "h", .var "wh"],
          .has "wh" "word" .eq (.val (.sym "hot"))] (.update "m" "gone" (.val (.sym "yes")))]
       report := [.text "(objects destroyed)"]
+      stepCost := some (.val (.int 0))
       monotonic := true }]
   goal := .ex [.obj "t" (some "turn"),
      .has "t" "phase" .eq (.val (.sym "player")),
@@ -404,7 +411,7 @@ def baba : Task where
     { id := "A-13", kind := .intent, stmts := [8], text := "Wait is the operator idle, since wait is a reserved operator name (W-NAM-006); the environment takes idle as wait." },
     { id := "A-14", kind := .intent, stmts := [14], text := "Soar derives relations in elaboration waves, so a negated test of a derived relation can hold for a wave before the relation is derived. The losing condition tests positively that prop-of has been derived (some prop-of always holds: TEXT IS PUSH) before it tests that nothing is YOU." },
     { id := "A-12", kind := .intent, stmts := [4, 6], text := "The static relation pattern(noun, and1, is, and2, complement) lists the cells of every sentence shape along a row or column. Phantom cells, which no move reaches, hold a phantom AND for the slots of a sentence without AND, and the phantom sentence TEXT IS PUSH (S6)." }]
-  flags := [("iterative-step", "operator"), ("max-evaluation-depth", "18")]
+  flags := [("cost-metric", "unit"), ("iterative-step", "cost"), ("cost-quantum", "1"), ("max-evaluation-depth", "20")]
   output := some ({ command := some "command", nameAttribute := "action", arguments := [], done := ["complete", "failed", "error"], success := ["complete"], error := ["failed", "error"], applied := "complete" } : OutputForm)
 
 end WorldSpec.Tasks
